@@ -320,8 +320,8 @@ function initialActivities() {
         notes: "Establishes the CURRENT (pre-improvement) baseline from historical delivery data, so later quarters can be measured against a real starting point.",
         milestones: [["Current Baseline Approved", "2026-08-27"]],
         subtasks: [
-          ["Identify Current BA Projects", "2026-08-09", "2026-08-10", { status: "In Progress", progress: 9, actualStart: "2026-08-09" }],
-          ["Collect Historical Delivery Data", "2026-08-11", "2026-08-16"],
+          ["Identify Current BA Projects", "2026-08-09", "2026-08-10", { status: "Completed", progress: 9, actualStart: "2026-08-09" }],
+          ["Collect Historical Delivery Data", "2026-08-11", "2026-08-16", { status: "In Progress", actualStart: "2026-08-11" }],
           ["Measure Current On-Time Delivery Rate", "2026-08-17", "2026-08-18"],
           ["Measure Current First-Review Acceptance Rate", "2026-08-19", "2026-08-20"],
           ["Calculate Current Delivery Excellence Index", "2026-08-23", "2026-08-24"],
@@ -792,6 +792,31 @@ async function savePersisted(data) {
 /* ============================================================
    DERIVED CALCULATIONS
    ============================================================ */
+/* A Major Activity carries no work of its own — it is the sum of its sub-tasks.
+   Once every sub-task is Completed the parent is rolled up to Completed, so a
+   finished phase stops being counted as overdue (a single stale parent was
+   enough to flip the whole objective to "At Risk"). Nothing else is touched:
+   a parent is never downgraded, only closed out. */
+function applyParentRollup(state) {
+  if (!state || !Array.isArray(state.activities)) return state;
+  const kids = new Map();
+  state.activities.forEach(a => {
+    if (!a.parentActivityId) return;
+    if (!kids.has(a.parentActivityId)) kids.set(a.parentActivityId, []);
+    kids.get(a.parentActivityId).push(a);
+  });
+  let changed = false;
+  const activities = state.activities.map(a => {
+    const children = kids.get(a.id);
+    if (!children || !children.length) return a;
+    if (a.status === "Completed") return a;
+    if (!children.every(k => k.status === "Completed")) return a;
+    changed = true;
+    const ends = children.map(k => k.actualEnd || k.plannedEnd).filter(Boolean).sort();
+    return { ...a, status: "Completed", progress: 100, actualEnd: a.actualEnd || ends[ends.length - 1] || "" };
+  });
+  return changed ? { ...state, activities } : state;
+}
 function isOverdue(item) {
   if (!item.plannedEnd) return false;
   if (item.status === "Completed" || item.status === "Cancelled") return false;
@@ -1096,9 +1121,9 @@ export default function App() {
     (async () => {
       const loaded = await loadPersisted();
       if (loaded && loaded.initiatives) {
-        setData({ ...defaultData(), ...loaded, settings: { ...DEFAULT_SETTINGS, ...(loaded.settings||{}) } });
+        setData(applyParentRollup({ ...defaultData(), ...loaded, settings: { ...DEFAULT_SETTINGS, ...(loaded.settings||{}) } }));
       } else {
-        setData(defaultData());
+        setData(applyParentRollup(defaultData()));
       }
       setLoading(false);
     })();
@@ -1142,7 +1167,7 @@ export default function App() {
   const update = useCallback((mutator) => {
     setData(prev => {
       const next = typeof mutator === "function" ? mutator(prev) : mutator;
-      return next;
+      return applyParentRollup(next);
     });
   }, []);
 
