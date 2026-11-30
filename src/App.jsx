@@ -251,7 +251,7 @@ const INITIAL_INITIATIVES = [
 
 // Activities per initiative (planned dates are proposed sample dates within 2026)
 // Activity-level overrides from latest manual edits (Mashael)
-// Updated: 2026-11-30 (objective5-backup-2026-11-30__3_.json)
+// Updated: 2026-11-30 (objective5-backup-2026-11-30__4_.json)
 const ACTIVITY_OVERRIDES = {
   "0. Project Preparation & Mobilization": { status: "Completed", progress: 100, deliverable: "Transformation Roadmap and Executive Timeline" },
   "Kick-off Meeting": { status: "Completed", progress: 100 },
@@ -289,7 +289,7 @@ const ACTIVITY_OVERRIDES = {
   "Measure": { status: "Completed", progress: 100 },
   "Analyze Results": { status: "Completed", progress: 100 },
   "8. Define Improvements & Next Steps": { status: "Completed", progress: 100, deliverable: "Improvement Backlog" },
-  "Identify Improvements": { status: "Completed", progress: 100 },
+  "Identify Improvements": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:b:/g/personal/mashael_alqabbani_azm_com/EURdmPkYi3RNoIkXqPEOoq4B9d-lmKVF-pGMW8F5xXTRxA?e=pnJ3Fz" },
   "Milestone: Current Baseline Approved": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=GtI6gg" },
   "Milestone: Pilot Live and measured": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=9fHdya" },
   "1. Enhance Delivery Framework": { deliverable: "Enhanced Estimation & Dependency Framework" },
