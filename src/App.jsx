@@ -101,16 +101,14 @@ const PROB_IMPACT = ["Very Low","Low","Medium","High","Very High"];
 const PI_SCALE = { "Very Low":1, "Low":2, "Medium":3, "High":4, "Very High":5 };
 const QUARTERS_2026 = ["Q1 2026","Q2 2026","Q3 2026","Q4 2026"];
 
-// Internal rollout quarters for the Objective 5 initiative timeline. Windows are
-// contiguous and derived from the release plans: 6 Jul 2026 → 30 Jun 2027,
-// Sun–Thu working week, KSA public holidays excluded. `range` is a fallback label
-// only — the timeline header reads its dates live from each release's plan.
+// Internal rollout quarters for the Objective 5 initiative timeline (13-week cycles,
+// starting Sun 26 Jul 2026, Sun–Thu working week, KSA public holidays excluded).
 // Kept separate from QUARTERS_2026 (used for calendar-year KPI measurement periods).
 const OBJECTIVE5_QUARTERS = [
-  { label: "Q1", range: "6 Jul 2026 – 22 Oct 2026", start: "2026-07-06", end: "2026-10-25" },
-  { label: "Q2", range: "26 Oct 2026 – 10 Jan 2027", start: "2026-10-26", end: "2027-01-17" },
-  { label: "Q3", range: "18 Jan 2027 – 1 Apr 2027", start: "2027-01-18", end: "2027-04-05" },
-  { label: "Q4", range: "6 Apr 2027 – 30 Jun 2027", start: "2027-04-06", end: "2027-06-30" },
+  { label: "Q1", range: "6 Jul – 2 Oct 2026", start: "2026-07-06", end: "2026-10-02" },
+  { label: "Q2", range: "5 Oct 2026 – 1 Jan 2027", start: "2026-10-05", end: "2027-01-01" },
+  { label: "Q3", range: "4 Jan – 2 Apr 2027", start: "2027-01-04", end: "2027-04-02" },
+  { label: "Q4", range: "5 Apr – 2 Jul 2027", start: "2027-04-05", end: "2027-07-02" },
 ];
 
 function uid(prefix) {
@@ -128,16 +126,6 @@ function fmtDate(iso) {
   return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 }
 function clampProgress(n){ return Math.max(0, Math.min(100, Number(n)||0)); }
-// "6 Jul – 1 Oct 2026" — the start year is shown only when it differs from the end year
-function fmtRange(startISO, endISO) {
-  if (!startISO || !endISO) return "—";
-  const s = new Date(startISO + "T00:00:00");
-  const e = new Date(endISO + "T00:00:00");
-  const part = (d, withYear) => d.toLocaleDateString(undefined, withYear
-    ? { day: "numeric", month: "short", year: "numeric" }
-    : { day: "numeric", month: "short" });
-  return `${part(s, s.getFullYear() !== e.getFullYear())} – ${part(e, true)}`;
-}
 function daysBetween(a,b){
   return Math.round((new Date(b) - new Date(a)) / 86400000);
 }
@@ -147,14 +135,14 @@ const INITIAL_INITIATIVES = [
     id: "RELEASE 1",
     name: "Delivery Excellence Pilot",
     objective: "Objective 5 — Delivery Excellence",
-    description: "Q1 — Build a working Delivery Excellence Pilot on ONE project so measurable business value is delivered by the end of the quarter. Starts with a short preparation phase (6 Jul – 9 Aug 2026), then implementation from 9 Aug: first establish the CURRENT delivery baseline from historical data, then define the delivery measurement framework, configure Jira for measurement, create the BA quality checklist, select and prepare the pilot, run the pilot and collect KPI data, measure and analyse results, then define improvements for Q2.",
+    description: "Q1 — Build a working Delivery Excellence Pilot on ONE project so measurable business value is delivered by the end of the quarter. Starts with a short preparation phase (6 Jul – 9 Aug 2026), then implementation from 9 Aug: define the delivery measurement framework, configure Jira for measurement, create the BA quality checklist, select and prepare the pilot, run the pilot and collect KPI data, measure and analyse results, then define improvements for Q2.",
     owner: "Mashael",
     support: ["BA Leads","Head of BA","Jira Admin"],
     plannedStart: "2026-07-06",
-    plannedEnd: "2026-10-22",
+    plannedEnd: "2026-10-01",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q1 (6 Jul 2026 – 22 Oct 2026)",
+    deadline: "Q1 (6 Jul – 2 Oct 2026)",
     status: "Planned",
     priority: "Critical",
     confidence: "High",
@@ -164,8 +152,8 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Pilot roadmap loaded: Preparation → Current Baseline → Framework → Jira Setup → Checklist → Pilot → Measurement → Improvements. Current Baseline Approved lands 27 Aug 2026; Pilot Live and measured lands 21 Oct 2026, before the end of Q1.",
-    notes: "Pilot-first delivery strategy — each quarter delivers usable business value. Preparation phase 6 Jul – 9 Aug 2026 (no KPI implementation); implementation starts 9 Aug 2026 with the Current Baseline assessment. All dates fall on Sun–Thu working days; Saudi National Day (23 Sep 2026) excluded.",
+    latestUpdate: "Pilot roadmap loaded: Preparation → Framework → Jira Setup → Checklist → Pilot → Measurement → Improvements. Pilot Live milestone lands 22 Sep 2026, before the end of Q1.",
+    notes: "Pilot-first delivery strategy — each quarter delivers usable business value. Preparation phase 6 Jul – 9 Aug 2026 (no KPI implementation); implementation starts 9 Aug 2026. All dates fall on Sun–Thu working days; Saudi National Day (23 Sep 2026) excluded.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
     updatedDate: "2026-07-20",
@@ -179,11 +167,11 @@ const INITIAL_INITIATIVES = [
     description: "Q2 — Improve the Pilot and expand it beyond the single project. Enhance the estimation and dependency framework, strengthen quality controls (structured feedback record and improved BA checklist), optimise the Jira workflow, expand the pilot to multiple projects, then measure and compare performance against the Q1 baseline and plan the next improvements.",
     owner: "BA Leads",
     support: ["Mashael","Portfolio Managers"],
-    plannedStart: "2026-10-26",
-    plannedEnd: "2027-01-10",
+    plannedStart: "2026-10-05",
+    plannedEnd: "2026-12-20",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q2 (26 Oct 2026 – 10 Jan 2027)",
+    deadline: "Q2 (5 Oct 2026 – 1 Jan 2027)",
     status: "Planned",
     priority: "High",
     confidence: "Medium",
@@ -194,7 +182,7 @@ const INITIAL_INITIATIVES = [
     dependencies: [],
     risks: [],
     latestUpdate: "Not yet started — depends on the Q1 Pilot being live and the initial baseline being approved.",
-    notes: "Q2 expands the Pilot to multiple projects (projects 2–4) and measures each one. Sun–Thu working week, KSA holidays excluded. Roll-out completes 15 Dec 2026; per-project measurement milestones land 27–31 Dec 2026.",
+    notes: "Q2 expands the Pilot to multiple projects (projects 2–4) and measures each one. Sun–Thu working week, KSA holidays excluded. Roll-out completes 24 Nov 2026; per-project measurement milestones land 6–10 Dec 2026.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
     updatedDate: "2026-07-20",
@@ -208,11 +196,11 @@ const INITIAL_INITIATIVES = [
     description: "Q3 — Deploy the proven Delivery Excellence framework across the BA Department and establish governance and continuous KPI monitoring. Roll out to all projects and onboard the BA teams, standardise the BA process, templates and Jira usage, enable a governance model with named owners and reviews, monitor department-level KPIs, then close the quarter with a review and lessons learned.",
     owner: "Mashael",
     support: ["BA Leads","Business Owners","Objective 6 Owner"],
-    plannedStart: "2027-01-18",
-    plannedEnd: "2027-04-01",
+    plannedStart: "2027-01-04",
+    plannedEnd: "2027-03-18",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q3 (18 Jan 2027 – 1 Apr 2027)",
+    deadline: "Q3 (4 Jan – 2 Apr 2027)",
     status: "Planned",
     priority: "High",
     confidence: "Medium",
@@ -222,7 +210,7 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Not yet started — depends on the Q2 expanded pilot results. Department Rollout Completed milestone lands 1 Apr 2027.",
+    latestUpdate: "Not yet started — depends on the Q2 expanded pilot results. Department Rollout Completed milestone lands 18 Mar 2027.",
     notes: "Department-wide rollout with governance. Sun–Thu working week; Founding Day (22 Feb 2027) and the Eid al-Fitr window (7–11 Mar 2027, SAMA reference) excluded — verify Eid dates against your company's approved holiday calendar.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
@@ -237,11 +225,11 @@ const INITIAL_INITIATIVES = [
     description: "Q4 — Optimise the Delivery Excellence framework, automate where possible, and establish a culture of continuous improvement. Optimise the delivery process and approvals, enhance KPI reporting for executives, automate KPI calculations and reporting, institutionalise a continuous improvement backlog with its own governance, and close the year with an annual performance review and a Year 2 roadmap.",
     owner: "Mashael",
     support: ["BA Leads"],
-    plannedStart: "2027-04-06",
-    plannedEnd: "2027-06-30",
+    plannedStart: "2027-04-05",
+    plannedEnd: "2027-06-29",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q4 (6 Apr 2027 – 30 Jun 2027)",
+    deadline: "Q4 (5 Apr – 30 Jun 2027)",
     status: "Planned",
     priority: "Medium",
     confidence: "Medium",
@@ -251,7 +239,7 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Not yet started — final release. Delivery Excellence Successfully Institutionalized milestone lands 30 Jun 2027.",
+    latestUpdate: "Not yet started — final release. Delivery Excellence Successfully Institutionalized milestone lands 29 Jun 2027.",
     notes: "Final optimisation release, ending before the 30 Jun 2027 project end. Sun–Thu working week. NOTE: Eid al-Adha 2027 falls inside this window but its exact dates were not confirmed — verify against your company holiday calendar and shift the affected activities.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
@@ -283,11 +271,11 @@ function initialActivities() {
     milestone: !!overrides.milestone,
     recurring: !!overrides.recurring,
     recurrenceFrequency: overrides.recurrenceFrequency || "",
-    blocker: overrides.blocker || "",
-    risk: overrides.risk || "",
+    blocker: "",
+    risk: "",
     notes: overrides.notes || "",
-    evidence: overrides.evidence || "",
-    lastUpdate: overrides.lastUpdate || "",
+    evidence: "",
+    lastUpdate: "",
     createdDate: "2026-07-20",
     updatedDate: "2026-07-20",
     order: overrides.order || 0,
@@ -300,203 +288,162 @@ function initialActivities() {
   });
 
   // Primary tasks + sub-tasks per the approved KSA-calendar-adjusted delivery plan.
-  // Assumptions: plan starts Mon 6 Jul 2026 and ends Wed 30 Jun 2027; working week Sun–Thu; weekend Fri–Sat;
+  // Assumptions: plan starts Sun 26 Jul 2026; working week Sun–Thu; weekend Fri–Sat;
   // Saudi National Day (23 Sep 2026) and Founding Day (22 Feb 2027) excluded;
   // Eid al-Fitr (7–11 Mar 2027, per SAMA reference schedule) left open — verify against your company calendar.
   const PLAN = {
     "RELEASE 1": [
       { name: "0. Project Preparation & Mobilization", start: "2026-07-06", end: "2026-08-09", deliverable: "Transformation Roadmap and Executive Timeline",
         notes: "Preparation only — no KPI implementation in this phase. Implementation starts 9 Aug 2026. Dates and progress below reflect the update saved on 3 Aug 2026.",
-        opts: { status: "Completed", progress: 100, actualEnd: "2026-08-30" },
         subtasks: [
           ["Kick-off Meeting", "2026-07-15", "2026-07-15", { status: "Completed", progress: 100, actualStart: "2026-08-15", actualEnd: "2026-08-15" }],
           ["Identify Stakeholders", "2026-07-16", "2026-07-16", { status: "Completed", progress: 100, actualStart: "2026-08-17", actualEnd: "2026-08-18" }],
           ["Confirm Objectives", "2026-07-19", "2026-07-21", { status: "Completed", progress: 100, actualStart: "2026-08-23", actualEnd: "2026-08-24" }],
           ["Define Scope", "2026-07-27", "2026-07-27", { status: "Completed", progress: 100, actualStart: "2026-07-27", actualEnd: "2026-07-28" }],
           ["Prepare Transformation Roadmap", "2026-07-30", "2026-07-30", { status: "Completed", progress: 100, actualStart: "2026-07-30", actualEnd: "2026-08-30" }],
-          ["Prepare Executive Timeline", "2026-07-30", "2026-07-30", { status: "Completed", progress: 100, actualStart: "2026-07-30", actualEnd: "2026-08-30" }],
-          ["Validate Timeline with leen", "2026-08-04", "2026-08-04", { status: "Completed", progress: 100, actualStart: "2026-08-04", actualEnd: "2026-08-04", deliverable: "تم مناقشة التايملاين وتم الاتفاق على اضافة انشطة خاصة بتعريف البيسلاين " }],
-        ],
-      },
-      { name: "1. Assess Current Delivery Performance (Establish Current Baseline)", start: "2026-08-09", end: "2026-08-27", deliverable: "Current Delivery Performance Baseline Report",
-        notes: "Establishes the CURRENT (pre-improvement) baseline from historical delivery data, so later quarters can be measured against a real starting point.",
-        opts: { status: "Completed", progress: 100, actualEnd: "2026-08-30" },
+          ["Prepare Executive Timeline", "2026-07-30", "2026-07-30", { status: "Completed", progress: 0, actualStart: "2026-07-30", actualEnd: "2026-08-30" }],
+          ["Validate Timeline with leen", "2026-08-04", "2026-08-04"],
+        ]},
+      { name: "1. Define Delivery Measurement Framework", start: "2026-08-09", end: "2026-08-20", deliverable: "Delivery Measurement Framework",
         subtasks: [
-          ["Identify Current BA Projects", "2026-08-09", "2026-08-10", { status: "Completed", progress: 9, actualStart: "2026-08-09" }],
-          ["Collect Historical Delivery Data", "2026-08-11", "2026-08-16", { status: "Completed", progress: 100, actualStart: "2026-08-11", actualEnd: "2026-08-30", deliverable: "Historical Delivery Data for seqaya on April, May and Jun ", notes: "all projects: https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQB__1CDMulzRp9pshk5MnGYATUpsfX-9HGxoZaZC8F3yC4", evidence: "https://azimco-my.sharepoint.com/:x:/g/personal/lanayah_azm_com/IQDycp_s0mQaQpBuD-Q-JK4BAe3XR2vSm0_PMWPMcB1PzWw?e=7q3GbT" }],
-          ["Measure Current On-Time Delivery Rate", "2026-08-17", "2026-08-18", { status: "Completed", progress: 100, actualStart: "2026-08-30", actualEnd: "2026-08-30", deliverable: "Current On-Time Delivery Rate=100%", notes: "Current On-Time Delivery Rate = (عدد التسليمات المسلّمة في الوقت ÷ إجمالي التسليمات) × 100\n\nوبما أن كل التسليمات On-Time:\n\nCurrent On-Time Delivery Rate = 100% ✅\n" }],
-          ["Measure Current First-Review Acceptance Rate", "2026-08-19", "2026-08-20", { status: "Completed", progress: 100, actualStart: "2026-08-30", actualEnd: "2026-08-30", deliverable: "Current First-Review Acceptance Rate = 38.5%", notes: "إجمالي التسليمات ذات نتيجة واضحة: 13\nالمقبولة من أول مراجعة: 5\nغير المقبولة من أول مراجعة: 8\n\nإذًا:\n\nCurrent First-Review Acceptance Rate = (5 ÷ 13) × 100 = 38.46%\n\nالنتيجة\n\nCurrent First-Review Acceptance Rate = 38.5%" }],
-          ["Calculate Current Delivery Excellence Index", "2026-08-23", "2026-08-24", { status: "Completed", progress: 100, actualStart: "2026-08-30", actualEnd: "2026-08-30", deliverable: "Current Delivery Excellence Index =69.25%", notes: "Delivery Excellence Index = (On-Time Delivery Rate + First-Review Acceptance Rate) ÷ 2\n\nوبناءً على الأرقام التي حسبناها:\n\nCurrent On-Time Delivery Rate = 100%\nCurrent First-Review Acceptance Rate = 38.5%\n\nإذًا:\n\nCurrent Delivery Excellence Index = (100% + 38.5%) ÷ 2 = 69.25%\n\nالنتيجة: 69.3%\n\nيعني مستوى Delivery Excellence الحالي = 69.3%." }],
-          ["Validate Baseline Results", "2026-08-25", "2026-08-26", { status: "Completed", progress: 100, actualStart: "2026-08-30", actualEnd: "2026-08-30" }],
-          ["Approve Current Baseline", "2026-08-27", "2026-08-27", { status: "Completed", progress: 68 }],
-        ],
-        milestones: [["Current Baseline Approved", "2026-08-27", { status: "Completed", actualStart: "2026-09-10", actualEnd: "2026-09-10", deliveryIndex: 69.3, onTimeDelivery: 100, firstReviewAcceptance: 38.5 }]],
-      },
-      { name: "2. Define Delivery Measurement Framework", start: "2026-08-30", end: "2026-09-10", deliverable: "Delivery Measurement Framework",
-        opts: { status: "Completed", progress: 100, actualEnd: "2026-09-10" },
+          ["Define Deliverable Categories", "2026-08-09", "2026-08-11"],
+          ["Define Measurement Rules", "2026-08-12", "2026-08-16"],
+          ["Define On-Time Delivery Rules", "2026-08-17", "2026-08-18"],
+          ["Define First Review Acceptance Rules", "2026-08-19", "2026-08-20"],
+        ]},
+      { name: "2. Configure Jira Measurement Setup", start: "2026-08-23", end: "2026-08-30", deliverable: "Jira Measurement Configuration", owner: "Jira Admin",
         subtasks: [
-          ["Define Deliverable Categories", "2026-08-30", "2026-09-01", { status: "Completed", progress: 100, actualStart: "2026-09-10", actualEnd: "2026-09-10", deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAOx4vH9m-gTbWZFXd2rSPvAZGCa32LSI0dXqiFJedYEM4" }],
-          ["Define Measurement Rules", "2026-09-02", "2026-09-06", { status: "Completed", progress: 100, actualStart: "2026-09-10", actualEnd: "2026-09-10", deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAOx4vH9m-gTbWZFXd2rSPvAZGCa32LSI0dXqiFJedYEM4" }],
-          ["Define On-Time Delivery Rules", "2026-09-07", "2026-09-08", { status: "Completed", progress: 100, actualStart: "2026-09-10", actualEnd: "2026-09-10", deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAOx4vH9m-gTbWZFXd2rSPvAZGCa32LSI0dXqiFJedYEM4" }],
-          ["Define First Review Acceptance Rules", "2026-09-09", "2026-09-10", { status: "Completed", progress: 100, actualStart: "2026-09-10", actualEnd: "2026-09-10", deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAOx4vH9m-gTbWZFXd2rSPvAZGCa32LSI0dXqiFJedYEM4" }],
-        ],
-      },
-      { name: "3. Configure Jira Measurement Setup", start: "2026-09-13", end: "2026-09-20", deliverable: "Jira Measurement Configuration", owner: "Jira Admin",
+          ["Configure Jira Measurement Fields", "2026-08-23", "2026-08-26"],
+          ["Configure Jira for Pilot", "2026-08-27", "2026-08-30"],
+        ]},
+      { name: "3. Create BA Quality Checklist", start: "2026-08-31", end: "2026-09-06", deliverable: "BA Quality Checklist",
         subtasks: [
-          ["Configure Jira Measurement Fields", "2026-09-13", "2026-09-16"],
-          ["Configure Jira for Pilot", "2026-09-17", "2026-09-20"],
-        ],
-      },
-      { name: "4. Create BA Quality Checklist", start: "2026-09-21", end: "2026-09-28", deliverable: "BA Quality Checklist",
-        opts: { status: "Completed", progress: 100, actualEnd: "2026-09-10" },
+          ["Create BA Pre-Submission Checklist", "2026-08-31", "2026-09-06"],
+        ]},
+      { name: "4. Select & Prepare Pilot Project", start: "2026-09-07", end: "2026-09-10",
         subtasks: [
-          ["Create BA Pre-Submission Checklist", "2026-09-21", "2026-09-28", { status: "Completed", progress: 100, actualStart: "2026-09-10", actualEnd: "2026-09-10", deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQB__1CDMulzRp9pshk5MnGYATUpsfX-9HGxoZaZC8F3yC4" }],
-        ],
-      },
-      { name: "5. Select & Prepare Pilot Project", start: "2026-09-29", end: "2026-10-04",
+          ["Select One Pilot Project", "2026-09-07", "2026-09-08"],
+          ["Train Pilot Team", "2026-09-09", "2026-09-10"],
+        ]},
+      { name: "5. Run Pilot & Collect Data", start: "2026-09-13", end: "2026-09-22", deliverable: "Delivery Excellence Pilot",
         subtasks: [
-          ["Select One Pilot Project", "2026-09-29", "2026-09-30", { status: "Completed", progress: 100, deliverable: "مشروع سقاية" }],
-          ["Train Pilot Team", "2026-10-01", "2026-10-04"],
-        ],
-      },
-      { name: "6. Run Pilot & Collect Data", start: "2026-10-05", end: "2026-10-14", deliverable: "Delivery Excellence Pilot",
+          ["Run Pilot", "2026-09-13", "2026-09-22"],
+          ["Collect KPI Data", "2026-09-17", "2026-09-22"],
+        ]},
+      { name: "6. Measure & Analyze Results", start: "2026-09-24", end: "2026-09-29", deliverable: "Initial Baseline",
+        milestones: [["Pilot Live and measured", "2026-09-30"]],
         subtasks: [
-          ["Run Pilot", "2026-10-05", "2026-10-14"],
-          ["Collect KPI Data", "2026-10-11", "2026-10-14"],
-        ],
-      },
-      { name: "7. Measure & Analyze Results", start: "2026-10-15", end: "2026-10-20", deliverable: "Initial Baseline",
+          ["Measure", "2026-09-24", "2026-09-27"],
+          ["Analyze Results", "2026-09-28", "2026-09-29"],
+        ]},
+      { name: "7. Define Improvements & Next Steps", start: "2026-09-30", end: "2026-10-01", deliverable: "Improvement Backlog",
         subtasks: [
-          ["Measure", "2026-10-15", "2026-10-18"],
-          ["Analyze Results", "2026-10-19", "2026-10-20"],
-        ],
-        milestones: [["Pilot Live and measured", "2026-10-21"]],
-      },
-      { name: "8. Define Improvements & Next Steps", start: "2026-10-21", end: "2026-10-22", deliverable: "Improvement Backlog",
-        subtasks: [
-          ["Identify Improvements", "2026-10-21", "2026-10-22"],
-        ],
-      },
+          ["Identify Improvements", "2026-09-30", "2026-10-01"],
+        ]},
     ],
     "RELEASE 2": [
-      { name: "1. Enhance Delivery Framework", start: "2026-10-26", end: "2026-11-09", deliverable: "Enhanced Estimation & Dependency Framework", owner: "BA Leads",
+      { name: "1. Enhance Delivery Framework", start: "2026-10-05", end: "2026-10-19", deliverable: "Enhanced Estimation & Dependency Framework", owner: "BA Leads",
         subtasks: [
-          ["Improve Estimation Framework", "2026-10-26", "2026-11-02"],
-          ["Implement Dependency Management", "2026-11-03", "2026-11-09"],
-        ],
-      },
-      { name: "2. Strengthen Quality Controls", start: "2026-11-10", end: "2026-11-22", deliverable: "Structured Feedback & Sign-Off Record",
+          ["Improve Estimation Framework", "2026-10-05", "2026-10-12"],
+          ["Implement Dependency Management", "2026-10-13", "2026-10-19"],
+        ]},
+      { name: "2. Strengthen Quality Controls", start: "2026-10-20", end: "2026-11-01", deliverable: "Structured Feedback & Sign-Off Record",
         subtasks: [
-          ["Structured Feedback Record", "2026-11-10", "2026-11-16"],
-          ["Improve BA Checklist", "2026-11-17", "2026-11-22"],
-        ],
-      },
-      { name: "3. Optimize Jira Workflow", start: "2026-11-23", end: "2026-11-29", owner: "Jira Admin",
+          ["Structured Feedback Record", "2026-10-20", "2026-10-26"],
+          ["Improve BA Checklist", "2026-10-27", "2026-11-01"],
+        ]},
+      { name: "3. Optimize Jira Workflow", start: "2026-11-02", end: "2026-11-08", owner: "Jira Admin",
         subtasks: [
-          ["Improve Jira Workflow", "2026-11-23", "2026-11-29"],
-        ],
-      },
-      { name: "4. Expand Pilot to Multiple Projects", start: "2026-11-30", end: "2026-12-15", deliverable: "Expanded Pilot Results", owner: "BA Leads",
+          ["Improve Jira Workflow", "2026-11-02", "2026-11-08"],
+        ]},
+      { name: "4. Expand Pilot to Multiple Projects", start: "2026-11-09", end: "2026-11-24", deliverable: "Expanded Pilot Results", owner: "BA Leads",
         notes: "Roll-out to projects 2, 3 and 4 runs in parallel (separate project teams).",
         subtasks: [
-          ["Select 3 Additional Projects", "2026-11-30", "2026-12-02"],
-          ["Onboard Project Teams", "2026-12-03", "2026-12-08"],
-          ["Roll Out Standard Process in project 2", "2026-12-09", "2026-12-15"],
-          ["Roll Out Standard Process in project 3", "2026-12-09", "2026-12-15"],
-          ["Roll Out Standard Process in project 4", "2026-12-09", "2026-12-15"],
-        ],
-      },
-      { name: "5. Measure & Compare Performance", start: "2026-12-16", end: "2026-12-31", deliverable: "KPI Dashboard",
+          ["Select 3 Additional Projects", "2026-11-09", "2026-11-11"],
+          ["Onboard Project Teams", "2026-11-12", "2026-11-17"],
+          ["Roll Out Standard Process in project 2", "2026-11-18", "2026-11-24"],
+          ["Roll Out Standard Process in project 3", "2026-11-18", "2026-11-24"],
+          ["Roll Out Standard Process in project 4", "2026-11-18", "2026-11-24"],
+        ]},
+      { name: "5. Measure & Compare Performance", start: "2026-11-25", end: "2026-12-10", deliverable: "KPI Dashboard",
+        milestones: [["Project 2 measured", "2026-12-06"], ["Project 3 measured", "2026-12-10"], ["Project 4 measured", "2026-12-10"]],
         subtasks: [
-          ["Collect and analyze KPI Results for project 1", "2026-12-16", "2026-12-22"],
-          ["Collect and analyze KPI Results for project 2", "2026-12-23", "2026-12-27"],
-          ["Collect and analyze KPI Results for project 3", "2026-12-28", "2026-12-31"],
-        ],
-        milestones: [["Project 2 measured", "2026-12-27"], ["Project 3 measured", "2026-12-31"], ["Project 4 measured", "2026-12-31"]],
-      },
-      { name: "6. Quarterly Review & Improvement Planning", start: "2027-01-03", end: "2027-01-10",
+          ["Collect and analyze KPI Results for project 1", "2026-11-25", "2026-12-01"],
+          ["Collect and analyze KPI Results for project 2", "2026-12-02", "2026-12-06"],
+          ["Collect and analyze KPI Results for project 3", "2026-12-07", "2026-12-10"],
+        ]},
+      { name: "6. Quarterly Review & Improvement Planning", start: "2026-12-13", end: "2026-12-20",
         subtasks: [
-          ["Quarterly Review", "2027-01-03", "2027-01-05"],
-          ["Define Improvement Actions", "2027-01-06", "2027-01-10"],
-        ],
-      },
+          ["Quarterly Review", "2026-12-13", "2026-12-15"],
+          ["Define Improvement Actions", "2026-12-16", "2026-12-20"],
+        ]},
     ],
     "RELEASE 3": [
-      { name: "1. Roll Out Across BA Department", start: "2027-01-18", end: "2027-01-31", deliverable: "Department-wide Adoption", owner: "BA Leads",
+      { name: "1. Roll Out Across BA Department", start: "2027-01-04", end: "2027-01-17", deliverable: "Department-wide Adoption", owner: "BA Leads",
         subtasks: [
-          ["Roll Out to All Projects", "2027-01-18", "2027-01-31"],
-          ["Onboard BA Teams", "2027-01-24", "2027-01-31"],
-        ],
-      },
-      { name: "2. Standardize Delivery Practices", start: "2027-02-01", end: "2027-02-17", deliverable: "Standardized Delivery Process",
+          ["Roll Out to All Projects", "2027-01-04", "2027-01-17"],
+          ["Onboard BA Teams", "2027-01-10", "2027-01-17"],
+        ]},
+      { name: "2. Standardize Delivery Practices", start: "2027-01-18", end: "2027-02-03", deliverable: "Standardized Delivery Process",
         subtasks: [
-          ["Standardize BA Process", "2027-02-01", "2027-02-07"],
-          ["Standardize Templates", "2027-02-08", "2027-02-11"],
-          ["Standardize Jira Usage", "2027-02-14", "2027-02-17"],
-        ],
-      },
-      { name: "3. Enable Governance", start: "2027-02-18", end: "2027-03-03", deliverable: "Governance Framework",
+          ["Standardize BA Process", "2027-01-18", "2027-01-24"],
+          ["Standardize Templates", "2027-01-25", "2027-01-28"],
+          ["Standardize Jira Usage", "2027-01-31", "2027-02-03"],
+        ]},
+      { name: "3. Enable Governance", start: "2027-02-04", end: "2027-02-16", deliverable: "Governance Framework",
         subtasks: [
-          ["Define Governance Model", "2027-02-18", "2027-02-24"],
-          ["Assign Governance Owners", "2027-02-25", "2027-02-28"],
-          ["Launch Governance Reviews", "2027-03-01", "2027-03-03"],
-        ],
-      },
-      { name: "4. Monitor Department KPIs", start: "2027-03-04", end: "2027-03-17", deliverable: "Department KPI Dashboard",
+          ["Define Governance Model", "2027-02-04", "2027-02-09"],
+          ["Assign Governance Owners", "2027-02-10", "2027-02-11"],
+          ["Launch Governance Reviews", "2027-02-14", "2027-02-16"],
+        ]},
+      { name: "4. Monitor Department KPIs", start: "2027-02-17", end: "2027-03-03", deliverable: "Department KPI Dashboard",
         subtasks: [
-          ["Collect KPI Results", "2027-03-04", "2027-03-09"],
-          ["Monitor KPI Trends", "2027-03-10", "2027-03-14"],
-          ["Validate Data Quality", "2027-03-15", "2027-03-17"],
-        ],
-      },
-      { name: "5. Conduct Quarterly Review", start: "2027-03-18", end: "2027-04-01",
+          ["Collect KPI Results", "2027-02-17", "2027-02-23"],
+          ["Monitor KPI Trends", "2027-02-24", "2027-02-28"],
+          ["Validate Data Quality", "2027-03-01", "2027-03-03"],
+        ]},
+      { name: "5. Conduct Quarterly Review", start: "2027-03-04", end: "2027-03-18",
+        milestones: [["Department Rollout Completed", "2027-03-18"]],
         subtasks: [
-          ["Quarterly Review", "2027-03-18", "2027-03-28"],
-          ["Lessons Learned", "2027-03-29", "2027-03-30"],
-          ["Update Improvement Backlog", "2027-03-31", "2027-04-01"],
-        ],
-        milestones: [["Department Rollout Completed", "2027-04-01"]],
-      },
+          ["Quarterly Review", "2027-03-04", "2027-03-14"],
+          ["Lessons Learned", "2027-03-15", "2027-03-16"],
+          ["Update Improvement Backlog", "2027-03-17", "2027-03-18"],
+        ]},
     ],
     "RELEASE 4": [
-      { name: "1. Optimize Delivery Process", start: "2027-04-06", end: "2027-04-21", deliverable: "Optimized Delivery Process",
+      { name: "1. Optimize Delivery Process", start: "2027-04-05", end: "2027-04-20", deliverable: "Optimized Delivery Process",
         subtasks: [
-          ["Review Delivery Process", "2027-04-06", "2027-04-11"],
-          ["Simplify Workflow", "2027-04-12", "2027-04-15"],
-          ["Optimize Approval Process", "2027-04-18", "2027-04-21"],
-        ],
-      },
-      { name: "2. Enhance KPI Reporting", start: "2027-04-22", end: "2027-05-09", deliverable: "Executive KPI Dashboard",
+          ["Review Delivery Process", "2027-04-05", "2027-04-08"],
+          ["Simplify Workflow", "2027-04-11", "2027-04-14"],
+          ["Optimize Approval Process", "2027-04-15", "2027-04-20"],
+        ]},
+      { name: "2. Enhance KPI Reporting", start: "2027-04-21", end: "2027-05-06", deliverable: "Executive KPI Dashboard",
         subtasks: [
-          ["Enhance KPI Dashboard", "2027-04-22", "2027-04-28"],
-          ["Improve Executive Reports", "2027-04-29", "2027-05-04"],
-          ["Define KPI Insights", "2027-05-05", "2027-05-09"],
-        ],
-      },
-      { name: "3. Automate Delivery Monitoring", start: "2027-05-10", end: "2027-06-03", deliverable: "Automated KPI Monitoring", owner: "Jira Admin",
+          ["Enhance KPI Dashboard", "2027-04-21", "2027-04-27"],
+          ["Improve Executive Reports", "2027-04-28", "2027-05-03"],
+          ["Define KPI Insights", "2027-05-04", "2027-05-06"],
+        ]},
+      { name: "3. Automate Delivery Monitoring", start: "2027-05-09", end: "2027-06-02", deliverable: "Automated KPI Monitoring", owner: "Jira Admin",
         notes: "Eid al-Adha planning gap (approx. 16–20 May 2027) excluded — verify exact dates against your company holiday calendar.",
         subtasks: [
-          ["Identify Automation Opportunities", "2027-05-10", "2027-05-12"],
-          ["Automate KPI Calculations", "2027-05-13", "2027-05-27"],
-          ["Automate Reports & Notifications", "2027-05-30", "2027-06-03"],
-        ],
-      },
-      { name: "4. Institutionalize Continuous Improvement", start: "2027-06-06", end: "2027-06-15", deliverable: "Continuous Improvement Framework",
+          ["Identify Automation Opportunities", "2027-05-09", "2027-05-11"],
+          ["Automate KPI Calculations", "2027-05-12", "2027-05-26"],
+          ["Automate Reports & Notifications", "2027-05-27", "2027-06-02"],
+        ]},
+      { name: "4. Institutionalize Continuous Improvement", start: "2027-06-03", end: "2027-06-14", deliverable: "Continuous Improvement Framework",
         subtasks: [
-          ["Build Continuous Improvement Backlog", "2027-06-06", "2027-06-08"],
-          ["Prioritize Improvements", "2027-06-10", "2027-06-09"],
-          ["Define Improvement Governance", "2027-06-13", "2027-06-15"],
-        ],
-      },
-      { name: "5. Annual Performance Review", start: "2027-06-16", end: "2027-06-30", deliverable: "Annual Delivery Excellence Report",
+          ["Build Continuous Improvement Backlog", "2027-06-03", "2027-06-07"],
+          ["Prioritize Improvements", "2027-06-08", "2027-06-09"],
+          ["Define Improvement Governance", "2027-06-10", "2027-06-14"],
+        ]},
+      { name: "5. Annual Performance Review", start: "2027-06-15", end: "2027-06-29", deliverable: "Annual Delivery Excellence Report",
+        milestones: [["Delivery Excellence Successfully Institutionalized", "2027-06-29"]],
         subtasks: [
-          ["Annual KPI Review", "2027-06-16", "2027-06-20"],
-          ["Measure Business Value", "2027-06-21", "2027-06-23"],
-          ["Capture Lessons Learned", "2027-06-27", "2027-06-24"],
-          ["Define Next-Year Roadmap", "2027-06-28", "2027-06-30"],
-        ],
-        milestones: [["Delivery Excellence Successfully Institutionalized", "2027-06-30"]],
-      },
+          ["Annual KPI Review", "2027-06-15", "2027-06-17"],
+          ["Measure Business Value", "2027-06-20", "2027-06-22"],
+          ["Capture Lessons Learned", "2027-06-23", "2027-06-24"],
+          ["Define Next-Year Roadmap", "2027-06-27", "2027-06-29"],
+        ]},
     ],
   };
 
@@ -510,7 +457,6 @@ function initialActivities() {
       const primaryTask = task({
         initiativeId, name: p.name, plannedStart: p.start, plannedEnd: p.end,
         deliverable: p.deliverable, owner: p.owner, notes: p.notes, order: pIdx,
-        ...(p.opts || {}),
       });
       // Auto Finish-to-Start dependency on the preceding Major Activity.
       if (prevPrimaryId) {
@@ -533,11 +479,10 @@ function initialActivities() {
         }));
       }
       // Additional dated milestones for this Major Activity: [name, date]
-      (p.milestones || []).forEach(([mName, mDate, mOpts], mIdx) => {
+      (p.milestones || []).forEach(([mName, mDate], mIdx) => {
         activities.push(task({
           initiativeId, name: `Milestone: ${mName}`, plannedStart: mDate, plannedEnd: mDate,
           milestone: true, order: primaries.length + pIdx + (mIdx + 1) * 0.1,
-          ...(mOpts || {}),
         }));
       });
     });
@@ -823,31 +768,6 @@ async function savePersisted(data) {
 /* ============================================================
    DERIVED CALCULATIONS
    ============================================================ */
-/* A Major Activity carries no work of its own — it is the sum of its sub-tasks.
-   Once every sub-task is Completed the parent is rolled up to Completed, so a
-   finished phase stops being counted as overdue (a single stale parent was
-   enough to flip the whole objective to "At Risk"). Nothing else is touched:
-   a parent is never downgraded, only closed out. */
-function applyParentRollup(state) {
-  if (!state || !Array.isArray(state.activities)) return state;
-  const kids = new Map();
-  state.activities.forEach(a => {
-    if (!a.parentActivityId) return;
-    if (!kids.has(a.parentActivityId)) kids.set(a.parentActivityId, []);
-    kids.get(a.parentActivityId).push(a);
-  });
-  let changed = false;
-  const activities = state.activities.map(a => {
-    const children = kids.get(a.id);
-    if (!children || !children.length) return a;
-    if (a.status === "Completed") return a;
-    if (!children.every(k => k.status === "Completed")) return a;
-    changed = true;
-    const ends = children.map(k => k.actualEnd || k.plannedEnd).filter(Boolean).sort();
-    return { ...a, status: "Completed", progress: 100, actualEnd: a.actualEnd || ends[ends.length - 1] || "" };
-  });
-  return changed ? { ...state, activities } : state;
-}
 function isOverdue(item) {
   if (!item.plannedEnd) return false;
   if (item.status === "Completed" || item.status === "Cancelled") return false;
@@ -1152,9 +1072,9 @@ export default function App() {
     (async () => {
       const loaded = await loadPersisted();
       if (loaded && loaded.initiatives) {
-        setData(applyParentRollup({ ...defaultData(), ...loaded, settings: { ...DEFAULT_SETTINGS, ...(loaded.settings||{}) } }));
+        setData({ ...defaultData(), ...loaded, settings: { ...DEFAULT_SETTINGS, ...(loaded.settings||{}) } });
       } else {
-        setData(applyParentRollup(defaultData()));
+        setData(defaultData());
       }
       setLoading(false);
     })();
@@ -1198,7 +1118,7 @@ export default function App() {
   const update = useCallback((mutator) => {
     setData(prev => {
       const next = typeof mutator === "function" ? mutator(prev) : mutator;
-      return applyParentRollup(next);
+      return next;
     });
   }, []);
 
@@ -1240,19 +1160,15 @@ const TABS = [
   { id: "timeline", label: "Timeline", icon: GanttChartSquare },
   { id: "initiatives", label: "Releases", icon: ListChecks },
   { id: "kpi", label: "Delivery Performance", icon: LineChartIcon },
+  { id: "reviews", label: "Release Reviews", icon: CheckCircle2 },
   { id: "alignments", label: "Stakeholder Alignment", icon: Users },
   { id: "risks", label: "Risks & Dependencies", icon: ShieldAlert },
   { id: "log", label: "Activity Log", icon: History },
   { id: "settings", label: "Settings & Data", icon: SettingsIcon },
 ];
 
-// Activity Log & Settings & Data are hidden on the view-only (non-edit) link
-const HIDDEN_IN_VIEW_ONLY = ["log", "settings"];
-const VISIBLE_TABS = READ_ONLY ? TABS.filter(t => !HIDDEN_IN_VIEW_ONLY.includes(t.id)) : TABS;
-
 function AppShell({ data, update, log, dirty, saving, onSave, search, setSearch, drawer, setDrawer, confirmState, setConfirmState, importState, setImportState, fileInputRef, push, children }) {
-  const storedTab = data.ui.activeTab || "overview";
-  const activeTab = VISIBLE_TABS.some(t => t.id === storedTab) ? storedTab : "overview";
+  const activeTab = data.ui.activeTab || "overview";
   const setActiveTab = (id) => update(p => ({ ...p, ui: { ...p.ui, activeTab: id } }));
   const [navCollapsed, setNavCollapsed] = useState(false);
 
@@ -1303,7 +1219,7 @@ function AppShell({ data, update, log, dirty, saving, onSave, search, setSearch,
             {navCollapsed && <div style={{ fontSize: 18, fontWeight: 800, textAlign: "center" }}>O5</div>}
           </div>
           <nav style={{ flex: 1, padding: "10px 8px", display: "flex", flexDirection: "column", gap: 2 }}>
-            {VISIBLE_TABS.map(t => (
+            {TABS.map(t => (
               <button key={t.id} onClick={() => setActiveTab(t.id)}
                 aria-current={activeTab === t.id ? "page" : undefined}
                 style={{
@@ -1350,7 +1266,10 @@ function AppShell({ data, update, log, dirty, saving, onSave, search, setSearch,
             {READ_ONLY ? (
               <Badge tone="navy">View only</Badge>
             ) : (
-              <Button variant="secondary" icon={Save} onClick={onSave}>{saving ? "Saving…" : "Save"}</Button>
+              <>
+
+                <Button variant="secondary" icon={Save} onClick={onSave}>Save</Button>
+              </>
             )}
           </header>
 
@@ -1363,6 +1282,7 @@ function AppShell({ data, update, log, dirty, saving, onSave, search, setSearch,
                 {activeTab === "timeline" && <TimelineTab data={data} update={update} log={log} drawer={drawer} setDrawer={setDrawer} push={push} confirmState={confirmState} setConfirmState={setConfirmState} />}
                 {activeTab === "initiatives" && <InitiativesTab data={data} update={update} log={log} drawer={drawer} setDrawer={setDrawer} push={push} confirmState={confirmState} setConfirmState={setConfirmState} />}
                 {activeTab === "kpi" && <DeliveryPerformanceTab data={data} update={update} log={log} push={push} />}
+                {activeTab === "reviews" && <ReleaseReviewsTab data={data} update={update} log={log} push={push} drawer={drawer} setDrawer={setDrawer} />}
                 {activeTab === "alignments" && <AlignmentsTab data={data} update={update} log={log} drawer={drawer} setDrawer={setDrawer} push={push} />}
                 {activeTab === "risks" && <RisksTab data={data} update={update} log={log} drawer={drawer} setDrawer={setDrawer} push={push} confirmState={confirmState} setConfirmState={setConfirmState} />}
                 {activeTab === "log" && <ActivityLogTab data={data} />}
@@ -1442,7 +1362,7 @@ function OverviewTab({ data, update, log, health, setActiveTab, exportJSON, setD
   const mostUrgentBlocker = data.activities.find(a => a.blocker) || data.risks.find(r => r.status === "Open" && r.type === "Issue");
   const latestUpdate = [...data.activityLog].sort((a,b)=> new Date(b.date)-new Date(a.date))[0];
 
-  // Progress bar against the actual Objective 5 delivery plan (6 Jul 2026 – 30 Jun 2027)
+  // Progress bar against the actual Objective 5 delivery plan (26 Jul 2026 – 22 Jul 2027)
   const planStart = new Date(OBJECTIVE5_QUARTERS[0].start);
   const planEnd = new Date(OBJECTIVE5_QUARTERS[OBJECTIVE5_QUARTERS.length - 1].end);
   const now = new Date();
@@ -1450,7 +1370,7 @@ function OverviewTab({ data, update, log, health, setActiveTab, exportJSON, setD
   const elapsedDays = Math.max(0, Math.min(planTotalDays, daysBetween(planStart, now)));
   const quarterProgressPct = now < planStart ? 0 : Math.round((elapsedDays / planTotalDays) * 100);
   const activeQ = OBJECTIVE5_QUARTERS.find(q => now >= new Date(q.start) && now <= new Date(q.end));
-  const currentQuarter = now < planStart ? `Before plan start (${fmtDate(OBJECTIVE5_QUARTERS[0].start)})` : (activeQ ? `${activeQ.label} (${activeQ.range})` : "After plan end");
+  const currentQuarter = now < planStart ? "Before plan start (26 Jul 2026)" : (activeQ ? `${activeQ.label} (${activeQ.range})` : "After plan end");
 
   const quickAction = (kind) => {
     if (kind === "activity") setActiveTab("timeline");
@@ -1485,7 +1405,7 @@ function OverviewTab({ data, update, log, health, setActiveTab, exportJSON, setD
         <KPICard label="Delayed Releases" value={delayed} tone="red" />
         <KPICard label="At-Risk Releases" value={atRisk} tone="amber" />
         <KPICard label="Open Dependencies" value={openDeps} />
-        <KPICard label="Overdue Alignment Actions" value={overdueAlignActions} />
+        <KPICard label="Overdue Stakeholder Actions" value={overdueAlignActions} />
         <KPICard label="Overdue Activities" value={overdueActs.length} />
         <KPICard label="Last Saved" value={data.lastSaved ? fmtDateTime(data.lastSaved).split(" ").slice(0,2).join(" ") : "—"} sub={data.lastSaved ? fmtDateTime(data.lastSaved) : "Not saved yet"} />
       </div>
@@ -1525,7 +1445,7 @@ function OverviewTab({ data, update, log, health, setActiveTab, exportJSON, setD
           <Button variant="secondary" icon={Flag} onClick={() => quickAction("milestone")}>Add milestone</Button>
           <Button variant="secondary" icon={LineChartIcon} onClick={() => quickAction("kpi")}>Record KPI result</Button>
           <Button variant="secondary" icon={ShieldAlert} onClick={() => quickAction("risk")}>Add risk</Button>
-          <Button variant="secondary" icon={Users} onClick={() => quickAction("alignment")}>Add alignment meeting</Button>
+          <Button variant="secondary" icon={Users} onClick={() => quickAction("alignment")}>Add stakeholder alignment</Button>
           <Button variant="secondary" icon={Download} onClick={() => quickAction("export")}>Export report</Button>
         </div>
       </div>
@@ -1542,7 +1462,7 @@ function OverviewTab({ data, update, log, health, setActiveTab, exportJSON, setD
  * `flex: days` — that makes column widths exactly proportional to time,
  * so the gridlines line up with the bars (which are positioned by % of days).
  */
-function buildTimelineColumns(view, rangeStart, rangeEnd, initiatives = []) {
+function buildTimelineColumns(view, rangeStart, rangeEnd) {
   const cols = [];
   const clampDays = (s, e) => Math.max(1, daysBetween(s < rangeStart ? rangeStart : s, e > rangeEnd ? rangeEnd : e));
 
@@ -1585,19 +1505,12 @@ function buildTimelineColumns(view, rangeStart, rangeEnd, initiatives = []) {
   }
 
   // Quarterly (default)
-  // Column WIDTHS stay on the fixed 13-week quarter boundaries so the gridlines
-  // still line up with the bars, but the LABEL under each quarter is read live
-  // from that quarter's release dates, so it never goes stale after an edit.
-  return OBJECTIVE5_QUARTERS.map(q => {
-    const relId = Object.keys(RELEASE_META).find(id => RELEASE_META[id].quarter === q.label);
-    const rel = initiatives.find(i => i.id === relId);
-    return {
-      key: q.label,
-      label: q.label,
-      sub: rel?.plannedStart && rel?.plannedEnd ? fmtRange(rel.plannedStart, rel.plannedEnd) : q.range,
-      days: clampDays(new Date(q.start), new Date(q.end)),
-    };
-  });
+  return OBJECTIVE5_QUARTERS.map(q => ({
+    key: q.label,
+    label: q.label,
+    sub: q.range,
+    days: clampDays(new Date(q.start), new Date(q.end)),
+  }));
 }
 
 function quarterOfDate(iso) {
@@ -1715,9 +1628,9 @@ function TimelineTab({ data, update, log, drawer, setDrawer, push, confirmState,
 
   // Header columns + horizontal zoom width for the selected view.
   const columns = useMemo(
-    () => buildTimelineColumns(view, rangeStart, rangeEnd, data.initiatives),
+    () => buildTimelineColumns(view, rangeStart, rangeEnd),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [view, data.initiatives]
+    [view]
   );
   const LABEL_W = 300;
   // Quarterly fits the screen; Monthly/Weekly zoom in and scroll horizontally.
@@ -2983,6 +2896,124 @@ function ImprovementActionDrawer({ data, update, log, push, state, onClose }) {
    from completed milestones via aggregateKpi(). data.kpiResults is retained in the
    data model for backward compatibility with older saved backups. */
 
+function ReleaseReviewsTab({ data, update, log, push, drawer, setDrawer }) {
+  const reviews = (data.releaseReviews || []).slice()
+    .sort((a, b) => String(a.quarter).localeCompare(String(b.quarter)));
+  const approvalTone = { "Approved": "green", "Pending": "amber", "Rejected": "red", "In Review": "navy" };
+
+  return (
+    <div>
+      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 14, alignItems: "center" }}>
+        <div style={{ fontSize: 13, color: "#64748b" }}>
+          One review per release — captures the value delivered, lessons learned and the actions carried forward.
+        </div>
+        <Badge tone={reviews.every(r => r.approval === "Approved") && reviews.length ? "green" : "neutral"}>
+          {reviews.filter(r => r.approval === "Approved").length} / {reviews.length} approved
+        </Badge>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {reviews.map(rv => {
+          const rel = data.initiatives.find(i => i.id === rv.releaseId);
+          const prog = releaseProgress(data, rv.releaseId);
+          const vItems = resolveChecklist(data, rv.releaseId, (RELEASE_META[rv.releaseId] || {}).businessValue);
+          const vDone = vItems.filter(x => x.done).length;
+          return (
+            <div key={rv.id} style={{ background: "#fff", border: "1px solid #e2e7ee", borderRadius: 12, padding: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, alignItems: "flex-start" }}>
+                <div>
+                  <div style={{ fontSize: 11.5, color: "#8592a3", fontWeight: 700 }}>{rv.quarter} · {rv.releaseId}</div>
+                  <button onClick={() => setDrawer({ type: "review", id: rv.id })}
+                    style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 14.5, fontWeight: 700, color: "#0f2a52", textAlign: "left" }}>
+                    {rel ? rel.name : rv.releaseId}
+                  </button>
+                </div>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  <Badge>{prog.completed} / {prog.total} activities</Badge>
+                  <Badge tone={vDone === vItems.length && vItems.length ? "green" : "neutral"}>{vDone} / {vItems.length} value items</Badge>
+                  <Badge tone={approvalTone[rv.approval] || "neutral"}>{rv.approval}</Badge>
+                </div>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12, marginTop: 12 }}>
+                <div>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "#64748b", textTransform: "uppercase", marginBottom: 4 }}>Business Value</div>
+                  <div style={{ fontSize: 12.5, color: rv.businessValue ? "#1c2733" : "#94a3b8" }}>{rv.businessValue || "Not recorded yet"}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "#64748b", textTransform: "uppercase", marginBottom: 4 }}>Lessons Learned</div>
+                  <div style={{ fontSize: 12.5, color: rv.lessonsLearned ? "#1c2733" : "#94a3b8" }}>{rv.lessonsLearned || "Not recorded yet"}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "#64748b", textTransform: "uppercase", marginBottom: 4 }}>Actions</div>
+                  <div style={{ fontSize: 12.5, color: rv.actions ? "#1c2733" : "#94a3b8" }}>{rv.actions || "Not recorded yet"}</div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 11.5, color: "#8592a3", marginTop: 10, paddingTop: 8, borderTop: "1px solid #f0f2f5" }}>
+                <span>Owner: <strong style={{ color: "#334155" }}>{rv.owner || "—"}</strong></span>
+                <span>Review date: <strong style={{ color: "#334155" }}>{rv.reviewDate ? fmtDate(rv.reviewDate) : "TBD"}</strong></span>
+              </div>
+            </div>
+          );
+        })}
+        {reviews.length === 0 && <EmptyState message="No release reviews yet." />}
+      </div>
+
+      {drawer && drawer.type === "review" && (
+        <ReleaseReviewDrawer data={data} update={update} log={log} push={push}
+          reviewId={drawer.id} onClose={() => setDrawer(null)} />
+      )}
+    </div>
+  );
+}
+
+function ReleaseReviewDrawer({ data, update, log, push, reviewId, onClose }) {
+  const existing = (data.releaseReviews || []).find(r => r.id === reviewId);
+  const [form, setForm] = useState(existing || null);
+  if (!form) return null;
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const rel = data.initiatives.find(i => i.id === form.releaseId);
+
+  const save = () => {
+    update(p => ({ ...p, releaseReviews: (p.releaseReviews || []).map(r => r.id === form.id ? form : r) }));
+    log({ action: "Edited", recordType: "Release Review", recordName: `${form.quarter} · ${form.releaseId}`, previousValue: "", newValue: `Approval: ${form.approval}` });
+    push("Release review saved");
+    onClose();
+  };
+
+  return (
+    <Modal open onClose={onClose} width={620}
+      title={`${form.quarter} · ${rel ? rel.name : form.releaseId} — Review`}
+      footer={<>
+        <Button variant="secondary" onClick={onClose}>Cancel</Button>
+        <Button variant="primary" icon={Save} onClick={save}>Save Review</Button>
+      </>}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <Field label="Business Value delivered" hint="What measurable value did this release put in the hands of the business?">
+          <TextArea value={form.businessValue} onChange={e => set("businessValue", e.target.value)} />
+        </Field>
+        <Field label="Lessons Learned">
+          <TextArea value={form.lessonsLearned} onChange={e => set("lessonsLearned", e.target.value)} />
+        </Field>
+        <Field label="Actions carried forward">
+          <TextArea value={form.actions} onChange={e => set("actions", e.target.value)} />
+        </Field>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <Field label="Owner"><Input value={form.owner} onChange={e => set("owner", e.target.value)} /></Field>
+          <Field label="Review date"><Input type="date" value={form.reviewDate} onChange={e => set("reviewDate", e.target.value)} /></Field>
+          <Field label="Approval">
+            <Select value={form.approval} onChange={e => set("approval", e.target.value)}>
+              {["Pending", "In Review", "Approved", "Rejected"].map(x => <option key={x}>{x}</option>)}
+            </Select>
+          </Field>
+        </div>
+        <Field label="Notes"><TextArea value={form.notes} onChange={e => set("notes", e.target.value)} /></Field>
+      </div>
+    </Modal>
+  );
+}
+
 function EmptyState({ message }) {
   return <div style={{ padding: "30px 16px", textAlign: "center", color: "#94a3b8", fontSize: 13.5, border: "1px dashed #d7dde5", borderRadius: 10 }}>{message}</div>;
 }
@@ -2996,8 +3027,8 @@ function AlignmentsTab({ data, update, log, drawer, setDrawer, push }) {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 14, flexWrap: "wrap", gap: 10 }}>
-        <Badge tone={overdueCount ? "red" : "green"}>{overdueCount} overdue alignment action(s)</Badge>
-        <Button variant="primary" icon={Plus} onClick={()=>setDrawer({ type: "alignment-new" })}>Add alignment meeting</Button>
+        <Badge tone={overdueCount ? "red" : "green"}>{overdueCount} overdue stakeholder action(s)</Badge>
+        <Button variant="primary" icon={Plus} onClick={()=>setDrawer({ type: "alignment-new" })}>Add stakeholder alignment</Button>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {data.alignments.map(a => (
@@ -3038,13 +3069,13 @@ function AlignmentDrawer({ data, update, log, alignmentId, isNew, onClose, push 
       const exists = p.alignments.some(a => a.id === form.id);
       return { ...p, alignments: exists ? p.alignments.map(a => a.id === form.id ? form : a) : [...p.alignments, form] };
     });
-    log({ action: isNew ? "Added" : "Edited", recordType: "Alignment", recordName: form.counterpart, previousValue: "", newValue: isNew ? "Created" : "Updated" });
-    push("Alignment saved");
+    log({ action: isNew ? "Added" : "Edited", recordType: "Stakeholder Alignment", recordName: form.counterpart, previousValue: "", newValue: isNew ? "Created" : "Updated" });
+    push("Stakeholder alignment saved");
     onClose();
   };
 
   return (
-    <Modal open onClose={onClose} title={isNew ? "Add Alignment" : form.counterpart} width={600}
+    <Modal open onClose={onClose} title={isNew ? "Add Stakeholder Alignment" : form.counterpart} width={600}
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button variant="primary" icon={Save} onClick={save}>Save</Button></>}>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Field label="Counterpart *"><Input value={form.counterpart} onChange={e=>set("counterpart", e.target.value)} /></Field>
