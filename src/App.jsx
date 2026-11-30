@@ -105,10 +105,10 @@ const QUARTERS_2026 = ["Q1 2026","Q2 2026","Q3 2026","Q4 2026"];
 // starting Sun 26 Jul 2026, Sun–Thu working week, KSA public holidays excluded).
 // Kept separate from QUARTERS_2026 (used for calendar-year KPI measurement periods).
 const OBJECTIVE5_QUARTERS = [
-  { label: "Q1", range: "6 Jul – 2 Oct 2026", start: "2026-07-06", end: "2026-10-02" },
-  { label: "Q2", range: "5 Oct 2026 – 1 Jan 2027", start: "2026-10-05", end: "2027-01-01" },
-  { label: "Q3", range: "4 Jan – 2 Apr 2027", start: "2027-01-04", end: "2027-04-02" },
-  { label: "Q4", range: "5 Apr – 2 Jul 2027", start: "2027-04-05", end: "2027-07-02" },
+  { label: "Q1", range: "6 Jul – 22 Oct 2026", start: "2026-07-06", end: "2026-10-22" },
+  { label: "Q2", range: "26 Oct 2026 – 10 Jan 2027", start: "2026-10-26", end: "2027-01-10" },
+  { label: "Q3", range: "18 Jan – 1 Apr 2027", start: "2027-01-18", end: "2027-04-01" },
+  { label: "Q4", range: "6 Apr – 30 Jun 2027", start: "2027-04-06", end: "2027-06-30" },
 ];
 
 function uid(prefix) {
@@ -135,14 +135,14 @@ const INITIAL_INITIATIVES = [
     id: "RELEASE 1",
     name: "Delivery Excellence Pilot",
     objective: "Objective 5 — Delivery Excellence",
-    description: "Q1 — Build a working Delivery Excellence Pilot on ONE project so measurable business value is delivered by the end of the quarter. Starts with a short preparation phase (6 Jul – 9 Aug 2026), then implementation from 9 Aug: define the delivery measurement framework, configure Jira for measurement, create the BA quality checklist, select and prepare the pilot, run the pilot and collect KPI data, measure and analyse results, then define improvements for Q2.",
+    description: "Q1 — Build a working Delivery Excellence Pilot on ONE project so measurable business value is delivered by the end of the quarter. Starts with a short preparation phase (6 Jul – 9 Aug 2026), then implementation from 9 Aug: first establish the CURRENT delivery baseline from historical data, then define the delivery measurement framework, configure Jira for measurement, create the BA quality checklist, select and prepare the pilot, run the pilot and collect KPI data, measure and analyse results, then define improvements for Q2.",
     owner: "Mashael",
     support: ["BA Leads","Head of BA","Jira Admin"],
     plannedStart: "2026-07-06",
-    plannedEnd: "2026-10-01",
+    plannedEnd: "2026-10-22",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q1 (6 Jul – 2 Oct 2026)",
+    deadline: "Q1 (6 Jul 2026 – 22 Oct 2026)",
     status: "Planned",
     priority: "Critical",
     confidence: "High",
@@ -152,8 +152,8 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Pilot roadmap loaded: Preparation → Framework → Jira Setup → Checklist → Pilot → Measurement → Improvements. Pilot Live milestone lands 22 Sep 2026, before the end of Q1.",
-    notes: "Pilot-first delivery strategy — each quarter delivers usable business value. Preparation phase 6 Jul – 9 Aug 2026 (no KPI implementation); implementation starts 9 Aug 2026. All dates fall on Sun–Thu working days; Saudi National Day (23 Sep 2026) excluded.",
+    latestUpdate: "Pilot roadmap loaded: Preparation → Current Baseline → Framework → Jira Setup → Checklist → Pilot → Measurement → Improvements. Current Baseline Approved lands 27 Aug 2026; Pilot Live and measured lands 21 Oct 2026, before the end of Q1.",
+    notes: "Pilot-first delivery strategy — each quarter delivers usable business value. Preparation phase 6 Jul – 9 Aug 2026 (no KPI implementation); implementation starts 9 Aug 2026 with the Current Baseline assessment. All dates fall on Sun–Thu working days; Saudi National Day (23 Sep 2026) excluded.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
     updatedDate: "2026-07-20",
@@ -167,11 +167,11 @@ const INITIAL_INITIATIVES = [
     description: "Q2 — Improve the Pilot and expand it beyond the single project. Enhance the estimation and dependency framework, strengthen quality controls (structured feedback record and improved BA checklist), optimise the Jira workflow, expand the pilot to multiple projects, then measure and compare performance against the Q1 baseline and plan the next improvements.",
     owner: "BA Leads",
     support: ["Mashael","Portfolio Managers"],
-    plannedStart: "2026-10-05",
-    plannedEnd: "2026-12-20",
+    plannedStart: "2026-10-26",
+    plannedEnd: "2027-01-10",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q2 (5 Oct 2026 – 1 Jan 2027)",
+    deadline: "Q2 (26 Oct 2026 – 10 Jan 2027)",
     status: "Planned",
     priority: "High",
     confidence: "Medium",
@@ -182,7 +182,7 @@ const INITIAL_INITIATIVES = [
     dependencies: [],
     risks: [],
     latestUpdate: "Not yet started — depends on the Q1 Pilot being live and the initial baseline being approved.",
-    notes: "Q2 expands the Pilot to multiple projects (projects 2–4) and measures each one. Sun–Thu working week, KSA holidays excluded. Roll-out completes 24 Nov 2026; per-project measurement milestones land 6–10 Dec 2026.",
+    notes: "Q2 expands the Pilot to multiple projects (projects 2–4) and measures each one. Sun–Thu working week, KSA holidays excluded. Roll-out completes 15 Dec 2026; per-project measurement milestones land 27–31 Dec 2026.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
     updatedDate: "2026-07-20",
@@ -196,11 +196,11 @@ const INITIAL_INITIATIVES = [
     description: "Q3 — Deploy the proven Delivery Excellence framework across the BA Department and establish governance and continuous KPI monitoring. Roll out to all projects and onboard the BA teams, standardise the BA process, templates and Jira usage, enable a governance model with named owners and reviews, monitor department-level KPIs, then close the quarter with a review and lessons learned.",
     owner: "Mashael",
     support: ["BA Leads","Business Owners","Objective 6 Owner"],
-    plannedStart: "2027-01-04",
-    plannedEnd: "2027-03-18",
+    plannedStart: "2027-01-18",
+    plannedEnd: "2027-04-01",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q3 (4 Jan – 2 Apr 2027)",
+    deadline: "Q3 (18 Jan 2027 – 1 Apr 2027)",
     status: "Planned",
     priority: "High",
     confidence: "Medium",
@@ -210,7 +210,7 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Not yet started — depends on the Q2 expanded pilot results. Department Rollout Completed milestone lands 18 Mar 2027.",
+    latestUpdate: "Not yet started — depends on the Q2 expanded pilot results. Department Rollout Completed milestone lands 1 Apr 2027.",
     notes: "Department-wide rollout with governance. Sun–Thu working week; Founding Day (22 Feb 2027) and the Eid al-Fitr window (7–11 Mar 2027, SAMA reference) excluded — verify Eid dates against your company's approved holiday calendar.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
@@ -225,11 +225,11 @@ const INITIAL_INITIATIVES = [
     description: "Q4 — Optimise the Delivery Excellence framework, automate where possible, and establish a culture of continuous improvement. Optimise the delivery process and approvals, enhance KPI reporting for executives, automate KPI calculations and reporting, institutionalise a continuous improvement backlog with its own governance, and close the year with an annual performance review and a Year 2 roadmap.",
     owner: "Mashael",
     support: ["BA Leads"],
-    plannedStart: "2027-04-05",
-    plannedEnd: "2027-06-29",
+    plannedStart: "2027-04-06",
+    plannedEnd: "2027-06-30",
     actualStart: "",
     actualEnd: "",
-    deadline: "Q4 (5 Apr – 30 Jun 2027)",
+    deadline: "Q4 (6 Apr 2027 – 30 Jun 2027)",
     status: "Planned",
     priority: "Medium",
     confidence: "Medium",
@@ -239,7 +239,7 @@ const INITIAL_INITIATIVES = [
     milestoneIds: [],
     dependencies: [],
     risks: [],
-    latestUpdate: "Not yet started — final release. Delivery Excellence Successfully Institutionalized milestone lands 29 Jun 2027.",
+    latestUpdate: "Not yet started — final release. Delivery Excellence Successfully Institutionalized milestone lands 30 Jun 2027.",
     notes: "Final optimisation release, ending before the 30 Jun 2027 project end. Sun–Thu working week. NOTE: Eid al-Adha 2027 falls inside this window but its exact dates were not confirmed — verify against your company holiday calendar and shift the affected activities.",
     evidenceLinks: [],
     createdDate: "2026-07-20",
@@ -293,157 +293,232 @@ function initialActivities() {
   // Eid al-Fitr (7–11 Mar 2027, per SAMA reference schedule) left open — verify against your company calendar.
   const PLAN = {
     "RELEASE 1": [
-      { name: "0. Project Preparation & Mobilization", start: "2026-07-06", end: "2026-08-09", deliverable: "Transformation Roadmap and Executive Timeline",
-        notes: "Preparation only — no KPI implementation in this phase. Implementation starts 9 Aug 2026. Dates and progress below reflect the update saved on 3 Aug 2026.",
-        subtasks: [
-          ["Kick-off Meeting", "2026-07-15", "2026-07-15", { status: "Completed", progress: 100, actualStart: "2026-08-15", actualEnd: "2026-08-15" }],
-          ["Identify Stakeholders", "2026-07-16", "2026-07-16", { status: "Completed", progress: 100, actualStart: "2026-08-17", actualEnd: "2026-08-18" }],
-          ["Confirm Objectives", "2026-07-19", "2026-07-21", { status: "Completed", progress: 100, actualStart: "2026-08-23", actualEnd: "2026-08-24" }],
-          ["Define Scope", "2026-07-27", "2026-07-27", { status: "Completed", progress: 100, actualStart: "2026-07-27", actualEnd: "2026-07-28" }],
-          ["Prepare Transformation Roadmap", "2026-07-30", "2026-07-30", { status: "Completed", progress: 100, actualStart: "2026-07-30", actualEnd: "2026-08-30" }],
-          ["Prepare Executive Timeline", "2026-07-30", "2026-07-30", { status: "Completed", progress: 0, actualStart: "2026-07-30", actualEnd: "2026-08-30" }],
-          ["Validate Timeline with leen", "2026-08-04", "2026-08-04"],
-        ]},
-      { name: "1. Define Delivery Measurement Framework", start: "2026-08-09", end: "2026-08-20", deliverable: "Delivery Measurement Framework",
-        subtasks: [
-          ["Define Deliverable Categories", "2026-08-09", "2026-08-11"],
-          ["Define Measurement Rules", "2026-08-12", "2026-08-16"],
-          ["Define On-Time Delivery Rules", "2026-08-17", "2026-08-18"],
-          ["Define First Review Acceptance Rules", "2026-08-19", "2026-08-20"],
-        ]},
-      { name: "2. Configure Jira Measurement Setup", start: "2026-08-23", end: "2026-08-30", deliverable: "Jira Measurement Configuration", owner: "Jira Admin",
-        subtasks: [
-          ["Configure Jira Measurement Fields", "2026-08-23", "2026-08-26"],
-          ["Configure Jira for Pilot", "2026-08-27", "2026-08-30"],
-        ]},
-      { name: "3. Create BA Quality Checklist", start: "2026-08-31", end: "2026-09-06", deliverable: "BA Quality Checklist",
-        subtasks: [
-          ["Create BA Pre-Submission Checklist", "2026-08-31", "2026-09-06"],
-        ]},
-      { name: "4. Select & Prepare Pilot Project", start: "2026-09-07", end: "2026-09-10",
-        subtasks: [
-          ["Select One Pilot Project", "2026-09-07", "2026-09-08"],
-          ["Train Pilot Team", "2026-09-09", "2026-09-10"],
-        ]},
-      { name: "5. Run Pilot & Collect Data", start: "2026-09-13", end: "2026-09-22", deliverable: "Delivery Excellence Pilot",
-        subtasks: [
-          ["Run Pilot", "2026-09-13", "2026-09-22"],
-          ["Collect KPI Data", "2026-09-17", "2026-09-22"],
-        ]},
-      { name: "6. Measure & Analyze Results", start: "2026-09-24", end: "2026-09-29", deliverable: "Initial Baseline",
-        milestones: [["Pilot Live and measured", "2026-09-30"]],
-        subtasks: [
-          ["Measure", "2026-09-24", "2026-09-27"],
-          ["Analyze Results", "2026-09-28", "2026-09-29"],
-        ]},
-      { name: "7. Define Improvements & Next Steps", start: "2026-09-30", end: "2026-10-01", deliverable: "Improvement Backlog",
-        subtasks: [
-          ["Identify Improvements", "2026-09-30", "2026-10-01"],
-        ]},
+      { name: "0. Project Preparation & Mobilization", start: "2026-07-06", end: "2026-08-09"
+, deliverable: "Transformation Roadmap and Executive Timeline"
+, notes: "Preparation only — no KPI implementation in this phase. Implementation starts 9 Aug 2026. Dates and progress below reflect the update saved on 3 Aug 2026."
+, subtasks: [
+          ["Kick-off Meeting", "2026-07-15", "2026-07-15", { "status": "Completed", "progress": 100 }],
+          ["Identify Stakeholders", "2026-07-16", "2026-07-16", { "status": "Completed", "progress": 100 }],
+          ["Confirm Objectives", "2026-07-19", "2026-07-21", { "status": "Completed", "progress": 100 }],
+          ["Define Scope", "2026-07-27", "2026-07-27", { "status": "Completed", "progress": 100 }],
+          ["Prepare Transformation Roadmap", "2026-07-30", "2026-07-30", { "status": "Completed", "progress": 100 }],
+          ["Prepare Executive Timeline", "2026-07-30", "2026-07-30", { "status": "Completed", "progress": 100 }],
+          ["Validate Timeline with leen", "2026-08-04", "2026-08-04", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "1. Assess Current Delivery Performance (Establish Current Baseline)", start: "2026-08-09", end: "2026-08-27"
+, deliverable: "Current Delivery Performance Baseline Report"
+, notes: "Establishes the CURRENT (pre-improvement) baseline from historical delivery data, so later quarters can be measured against a real starting point."
+, subtasks: [
+          ["Identify Current BA Projects", "2026-08-09", "2026-08-10", { "status": "Completed", "progress": 9 }],
+          ["Collect Historical Delivery Data", "2026-08-11", "2026-08-16", { "status": "Completed", "progress": 100 }],
+          ["Measure Current On-Time Delivery Rate", "2026-08-17", "2026-08-18", { "status": "Completed", "progress": 100 }],
+          ["Measure Current First-Review Acceptance Rate", "2026-08-19", "2026-08-20", { "status": "Completed", "progress": 100 }],
+          ["Calculate Current Delivery Excellence Index", "2026-08-23", "2026-08-24", { "status": "Completed", "progress": 100 }],
+          ["Validate Baseline Results", "2026-08-25", "2026-08-26", { "status": "Completed", "progress": 100 }],
+          ["Approve Current Baseline", "2026-08-27", "2026-08-27", { "status": "Completed", "progress": 68 }],
+        ]
+ },
+      { name: "2. Define Delivery Measurement Framework", start: "2026-08-30", end: "2026-09-10"
+, deliverable: "Delivery Measurement Framework"
+, subtasks: [
+          ["Define Deliverable Categories", "2026-08-30", "2026-09-01", { "status": "Completed", "progress": 100 }],
+          ["Define Measurement Rules", "2026-09-02", "2026-09-06", { "status": "Completed", "progress": 100 }],
+          ["Define On-Time Delivery Rules", "2026-09-07", "2026-09-08", { "status": "Completed", "progress": 100 }],
+          ["Define First Review Acceptance Rules", "2026-09-09", "2026-09-10", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "3. Configure Jira Measurement Setup", start: "2026-09-13", end: "2026-09-20"
+, deliverable: "Jira Measurement Configuration"
+, owner: "Jira Admin"
+, subtasks: [
+          ["Configure Jira Measurement Fields", "2026-09-13", "2026-09-16", { "status": "Completed", "progress": 100 }],
+          ["Configure Jira for Pilot", "2026-09-17", "2026-09-20", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "4. Create BA Quality Checklist", start: "2026-09-21", end: "2026-09-28"
+, deliverable: "BA Quality Checklist"
+, subtasks: [
+          ["Create BA Pre-Submission Checklist", "2026-09-21", "2026-09-28", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "5. Select & Prepare Pilot Project", start: "2026-09-29", end: "2026-10-04"
+, subtasks: [
+          ["Select One Pilot Project", "2026-09-29", "2026-09-30", { "status": "Completed", "progress": 100 }],
+          ["Train Pilot Team", "2026-10-01", "2026-10-04", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "6. Run Pilot & Collect Data", start: "2026-10-05", end: "2026-10-14"
+, deliverable: "Delivery Excellence Pilot"
+, subtasks: [
+          ["Run Pilot", "2026-10-05", "2026-10-14", { "status": "Completed", "progress": 100 }],
+          ["Collect KPI Data", "2026-10-11", "2026-10-14", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "7. Measure & Analyze Results", start: "2026-10-15", end: "2026-10-20"
+, deliverable: "Initial Baseline"
+, subtasks: [
+          ["Measure", "2026-10-15", "2026-10-18", { "status": "Completed", "progress": 100 }],
+          ["Analyze Results", "2026-10-19", "2026-10-20", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "8. Define Improvements & Next Steps", start: "2026-10-21", end: "2026-10-22"
+, deliverable: "Improvement Backlog"
+, subtasks: [
+          ["Identify Improvements", "2026-10-21", "2026-10-22", { "status": "Completed", "progress": 100 }],
+        ]
+ },
+      { name: "Milestone: Current Baseline Approved", start: "2026-08-27", end: "2026-08-27"
+, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=n46rTE"
+ },
+      { name: "Milestone: Pilot Live and measured", start: "2026-10-21", end: "2026-10-21"
+, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=ITU4ib"
+ }
     ],
     "RELEASE 2": [
-      { name: "1. Enhance Delivery Framework", start: "2026-10-05", end: "2026-10-19", deliverable: "Enhanced Estimation & Dependency Framework", owner: "BA Leads",
-        subtasks: [
-          ["Improve Estimation Framework", "2026-10-05", "2026-10-12"],
-          ["Implement Dependency Management", "2026-10-13", "2026-10-19"],
-        ]},
-      { name: "2. Strengthen Quality Controls", start: "2026-10-20", end: "2026-11-01", deliverable: "Structured Feedback & Sign-Off Record",
-        subtasks: [
-          ["Structured Feedback Record", "2026-10-20", "2026-10-26"],
-          ["Improve BA Checklist", "2026-10-27", "2026-11-01"],
-        ]},
-      { name: "3. Optimize Jira Workflow", start: "2026-11-02", end: "2026-11-08", owner: "Jira Admin",
-        subtasks: [
-          ["Improve Jira Workflow", "2026-11-02", "2026-11-08"],
-        ]},
-      { name: "4. Expand Pilot to Multiple Projects", start: "2026-11-09", end: "2026-11-24", deliverable: "Expanded Pilot Results", owner: "BA Leads",
-        notes: "Roll-out to projects 2, 3 and 4 runs in parallel (separate project teams).",
-        subtasks: [
-          ["Select 3 Additional Projects", "2026-11-09", "2026-11-11"],
-          ["Onboard Project Teams", "2026-11-12", "2026-11-17"],
-          ["Roll Out Standard Process in project 2", "2026-11-18", "2026-11-24"],
-          ["Roll Out Standard Process in project 3", "2026-11-18", "2026-11-24"],
-          ["Roll Out Standard Process in project 4", "2026-11-18", "2026-11-24"],
-        ]},
-      { name: "5. Measure & Compare Performance", start: "2026-11-25", end: "2026-12-10", deliverable: "KPI Dashboard",
-        milestones: [["Project 2 measured", "2026-12-06"], ["Project 3 measured", "2026-12-10"], ["Project 4 measured", "2026-12-10"]],
-        subtasks: [
-          ["Collect and analyze KPI Results for project 1", "2026-11-25", "2026-12-01"],
-          ["Collect and analyze KPI Results for project 2", "2026-12-02", "2026-12-06"],
-          ["Collect and analyze KPI Results for project 3", "2026-12-07", "2026-12-10"],
-        ]},
-      { name: "6. Quarterly Review & Improvement Planning", start: "2026-12-13", end: "2026-12-20",
-        subtasks: [
-          ["Quarterly Review", "2026-12-13", "2026-12-15"],
-          ["Define Improvement Actions", "2026-12-16", "2026-12-20"],
-        ]},
+      { name: "1. Enhance Delivery Framework", start: "2026-10-26", end: "2026-11-09"
+, deliverable: "Enhanced Estimation & Dependency Framework"
+, owner: "BA Leads"
+, subtasks: [
+          ["Improve Estimation Framework", "2026-10-26", "2026-11-02", { "status": "Planned", "progress": 0 }],
+          ["Implement Dependency Management", "2026-11-03", "2026-11-09", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "2. Strengthen Quality Controls", start: "2026-11-10", end: "2026-11-22"
+, deliverable: "Structured Feedback & Sign-Off Record"
+, subtasks: [
+          ["Structured Feedback Record", "2026-11-10", "2026-11-16", { "status": "Planned", "progress": 0 }],
+          ["Improve BA Checklist", "2026-11-17", "2026-11-22", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "3. Optimize Jira Workflow", start: "2026-11-23", end: "2026-11-29"
+, owner: "Jira Admin"
+, subtasks: [
+          ["Improve Jira Workflow", "2026-11-23", "2026-11-29", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "4. Expand Pilot to Multiple Projects", start: "2026-11-30", end: "2026-12-15"
+, deliverable: "Expanded Pilot Results"
+, owner: "BA Leads"
+, notes: "Roll-out to projects 2, 3 and 4 runs in parallel (separate project teams)."
+, subtasks: [
+          ["Select 3 Additional Projects", "2026-11-30", "2026-12-02", { "status": "Planned", "progress": 0 }],
+          ["Onboard Project Teams", "2026-12-03", "2026-12-08", { "status": "Planned", "progress": 0 }],
+          ["Roll Out Standard Process in project 2", "2026-12-09", "2026-12-15", { "status": "Planned", "progress": 0 }],
+          ["Roll Out Standard Process in project 3", "2026-12-09", "2026-12-15", { "status": "Planned", "progress": 0 }],
+          ["Roll Out Standard Process in project 4", "2026-12-09", "2026-12-15", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "5. Measure & Compare Performance", start: "2026-12-16", end: "2026-12-31"
+, deliverable: "KPI Dashboard"
+, subtasks: [
+          ["Collect and analyze KPI Results for project 1", "2026-12-16", "2026-12-22", { "status": "Planned", "progress": 0 }],
+          ["Collect and analyze KPI Results for project 2", "2026-12-23", "2026-12-27", { "status": "Planned", "progress": 0 }],
+          ["Collect and analyze KPI Results for project 3", "2026-12-28", "2026-12-31", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "6. Quarterly Review & Improvement Planning", start: "2027-01-03", end: "2027-01-10"
+, subtasks: [
+          ["Quarterly Review", "2027-01-03", "2027-01-05", { "status": "Planned", "progress": 0 }],
+          ["Define Improvement Actions", "2027-01-06", "2027-01-10", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "Milestone: Project 2 measured", start: "2026-12-27", end: "2026-12-27"
+ },
+      { name: "Milestone: Project 3 measured", start: "2026-12-31", end: "2026-12-31"
+ },
+      { name: "Milestone: Project 4 measured", start: "2026-12-31", end: "2026-12-31"
+ }
     ],
     "RELEASE 3": [
-      { name: "1. Roll Out Across BA Department", start: "2027-01-04", end: "2027-01-17", deliverable: "Department-wide Adoption", owner: "BA Leads",
-        subtasks: [
-          ["Roll Out to All Projects", "2027-01-04", "2027-01-17"],
-          ["Onboard BA Teams", "2027-01-10", "2027-01-17"],
-        ]},
-      { name: "2. Standardize Delivery Practices", start: "2027-01-18", end: "2027-02-03", deliverable: "Standardized Delivery Process",
-        subtasks: [
-          ["Standardize BA Process", "2027-01-18", "2027-01-24"],
-          ["Standardize Templates", "2027-01-25", "2027-01-28"],
-          ["Standardize Jira Usage", "2027-01-31", "2027-02-03"],
-        ]},
-      { name: "3. Enable Governance", start: "2027-02-04", end: "2027-02-16", deliverable: "Governance Framework",
-        subtasks: [
-          ["Define Governance Model", "2027-02-04", "2027-02-09"],
-          ["Assign Governance Owners", "2027-02-10", "2027-02-11"],
-          ["Launch Governance Reviews", "2027-02-14", "2027-02-16"],
-        ]},
-      { name: "4. Monitor Department KPIs", start: "2027-02-17", end: "2027-03-03", deliverable: "Department KPI Dashboard",
-        subtasks: [
-          ["Collect KPI Results", "2027-02-17", "2027-02-23"],
-          ["Monitor KPI Trends", "2027-02-24", "2027-02-28"],
-          ["Validate Data Quality", "2027-03-01", "2027-03-03"],
-        ]},
-      { name: "5. Conduct Quarterly Review", start: "2027-03-04", end: "2027-03-18",
-        milestones: [["Department Rollout Completed", "2027-03-18"]],
-        subtasks: [
-          ["Quarterly Review", "2027-03-04", "2027-03-14"],
-          ["Lessons Learned", "2027-03-15", "2027-03-16"],
-          ["Update Improvement Backlog", "2027-03-17", "2027-03-18"],
-        ]},
+      { name: "1. Roll Out Across BA Department", start: "2027-01-18", end: "2027-01-31"
+, deliverable: "Department-wide Adoption"
+, owner: "BA Leads"
+, subtasks: [
+          ["Roll Out to All Projects", "2027-01-18", "2027-01-31", { "status": "Planned", "progress": 0 }],
+          ["Onboard BA Teams", "2027-01-24", "2027-01-31", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "2. Standardize Delivery Practices", start: "2027-02-01", end: "2027-02-17"
+, deliverable: "Standardized Delivery Process"
+, subtasks: [
+          ["Standardize BA Process", "2027-02-01", "2027-02-07", { "status": "Planned", "progress": 0 }],
+          ["Standardize Templates", "2027-02-08", "2027-02-11", { "status": "Planned", "progress": 0 }],
+          ["Standardize Jira Usage", "2027-02-14", "2027-02-17", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "3. Enable Governance", start: "2027-02-18", end: "2027-03-03"
+, deliverable: "Governance Framework"
+, subtasks: [
+          ["Define Governance Model", "2027-02-18", "2027-02-24", { "status": "Planned", "progress": 0 }],
+          ["Assign Governance Owners", "2027-02-25", "2027-02-28", { "status": "Planned", "progress": 0 }],
+          ["Launch Governance Reviews", "2027-03-01", "2027-03-03", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "4. Monitor Department KPIs", start: "2027-03-04", end: "2027-03-17"
+, deliverable: "Department KPI Dashboard"
+, subtasks: [
+          ["Collect KPI Results", "2027-03-04", "2027-03-09", { "status": "Planned", "progress": 0 }],
+          ["Monitor KPI Trends", "2027-03-10", "2027-03-14", { "status": "Planned", "progress": 0 }],
+          ["Validate Data Quality", "2027-03-15", "2027-03-17", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "5. Conduct Quarterly Review", start: "2027-03-18", end: "2027-04-01"
+, subtasks: [
+          ["Quarterly Review", "2027-03-18", "2027-03-28", { "status": "Planned", "progress": 0 }],
+          ["Lessons Learned", "2027-03-29", "2027-03-30", { "status": "Planned", "progress": 0 }],
+          ["Update Improvement Backlog", "2027-03-31", "2027-04-01", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "Milestone: Department Rollout Completed", start: "2027-04-01", end: "2027-04-01"
+ }
     ],
     "RELEASE 4": [
-      { name: "1. Optimize Delivery Process", start: "2027-04-05", end: "2027-04-20", deliverable: "Optimized Delivery Process",
-        subtasks: [
-          ["Review Delivery Process", "2027-04-05", "2027-04-08"],
-          ["Simplify Workflow", "2027-04-11", "2027-04-14"],
-          ["Optimize Approval Process", "2027-04-15", "2027-04-20"],
-        ]},
-      { name: "2. Enhance KPI Reporting", start: "2027-04-21", end: "2027-05-06", deliverable: "Executive KPI Dashboard",
-        subtasks: [
-          ["Enhance KPI Dashboard", "2027-04-21", "2027-04-27"],
-          ["Improve Executive Reports", "2027-04-28", "2027-05-03"],
-          ["Define KPI Insights", "2027-05-04", "2027-05-06"],
-        ]},
-      { name: "3. Automate Delivery Monitoring", start: "2027-05-09", end: "2027-06-02", deliverable: "Automated KPI Monitoring", owner: "Jira Admin",
-        notes: "Eid al-Adha planning gap (approx. 16–20 May 2027) excluded — verify exact dates against your company holiday calendar.",
-        subtasks: [
-          ["Identify Automation Opportunities", "2027-05-09", "2027-05-11"],
-          ["Automate KPI Calculations", "2027-05-12", "2027-05-26"],
-          ["Automate Reports & Notifications", "2027-05-27", "2027-06-02"],
-        ]},
-      { name: "4. Institutionalize Continuous Improvement", start: "2027-06-03", end: "2027-06-14", deliverable: "Continuous Improvement Framework",
-        subtasks: [
-          ["Build Continuous Improvement Backlog", "2027-06-03", "2027-06-07"],
-          ["Prioritize Improvements", "2027-06-08", "2027-06-09"],
-          ["Define Improvement Governance", "2027-06-10", "2027-06-14"],
-        ]},
-      { name: "5. Annual Performance Review", start: "2027-06-15", end: "2027-06-29", deliverable: "Annual Delivery Excellence Report",
-        milestones: [["Delivery Excellence Successfully Institutionalized", "2027-06-29"]],
-        subtasks: [
-          ["Annual KPI Review", "2027-06-15", "2027-06-17"],
-          ["Measure Business Value", "2027-06-20", "2027-06-22"],
-          ["Capture Lessons Learned", "2027-06-23", "2027-06-24"],
-          ["Define Next-Year Roadmap", "2027-06-27", "2027-06-29"],
-        ]},
+      { name: "1. Optimize Delivery Process", start: "2027-04-06", end: "2027-04-21"
+, deliverable: "Optimized Delivery Process"
+, subtasks: [
+          ["Review Delivery Process", "2027-04-06", "2027-04-11", { "status": "Planned", "progress": 0 }],
+          ["Simplify Workflow", "2027-04-12", "2027-04-15", { "status": "Planned", "progress": 0 }],
+          ["Optimize Approval Process", "2027-04-18", "2027-04-21", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "2. Enhance KPI Reporting", start: "2027-04-22", end: "2027-05-09"
+, deliverable: "Executive KPI Dashboard"
+, subtasks: [
+          ["Enhance KPI Dashboard", "2027-04-22", "2027-04-28", { "status": "Planned", "progress": 0 }],
+          ["Improve Executive Reports", "2027-04-29", "2027-05-04", { "status": "Planned", "progress": 0 }],
+          ["Define KPI Insights", "2027-05-05", "2027-05-09", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "3. Automate Delivery Monitoring", start: "2027-05-10", end: "2027-06-03"
+, deliverable: "Automated KPI Monitoring"
+, owner: "Jira Admin"
+, notes: "Eid al-Adha planning gap (approx. 16–20 May 2027) excluded — verify exact dates against your company holiday calendar."
+, subtasks: [
+          ["Identify Automation Opportunities", "2027-05-10", "2027-05-12", { "status": "Planned", "progress": 0 }],
+          ["Automate KPI Calculations", "2027-05-13", "2027-05-27", { "status": "Planned", "progress": 0 }],
+          ["Automate Reports & Notifications", "2027-05-30", "2027-06-03", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "4. Institutionalize Continuous Improvement", start: "2027-06-06", end: "2027-06-15"
+, deliverable: "Continuous Improvement Framework"
+, subtasks: [
+          ["Build Continuous Improvement Backlog", "2027-06-06", "2027-06-08", { "status": "Planned", "progress": 0 }],
+          ["Prioritize Improvements", "2027-06-10", "2027-06-09", { "status": "Planned", "progress": 0 }],
+          ["Define Improvement Governance", "2027-06-13", "2027-06-15", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "5. Annual Performance Review", start: "2027-06-16", end: "2027-06-30"
+, deliverable: "Annual Delivery Excellence Report"
+, subtasks: [
+          ["Annual KPI Review", "2027-06-16", "2027-06-20", { "status": "Planned", "progress": 0 }],
+          ["Measure Business Value", "2027-06-21", "2027-06-23", { "status": "Planned", "progress": 0 }],
+          ["Capture Lessons Learned", "2027-06-27", "2027-06-24", { "status": "Planned", "progress": 0 }],
+          ["Define Next-Year Roadmap", "2027-06-28", "2027-06-30", { "status": "Planned", "progress": 0 }],
+        ]
+ },
+      { name: "Milestone: Delivery Excellence Successfully Institutionalized", start: "2027-06-30", end: "2027-06-30"
+ }
     ],
   };
 
