@@ -251,9 +251,9 @@ const INITIAL_INITIATIVES = [
 
 // Activities per initiative (planned dates are proposed sample dates within 2026)
 // Activity-level overrides from latest manual edits (Mashael)
-// Generated from objective5-backup-2026-11-30__2_.json
+// Updated: 2026-11-30 (objective5-backup-2026-11-30__3_.json)
 const ACTIVITY_OVERRIDES = {
-  "0. Project Preparation & Mobilization": { deliverable: "Transformation Roadmap and Executive Timeline" },
+  "0. Project Preparation & Mobilization": { status: "Completed", progress: 100, deliverable: "Transformation Roadmap and Executive Timeline" },
   "Kick-off Meeting": { status: "Completed", progress: 100 },
   "Identify Stakeholders": { status: "Completed", progress: 100 },
   "Confirm Objectives": { status: "Completed", progress: 100 },
@@ -261,36 +261,37 @@ const ACTIVITY_OVERRIDES = {
   "Prepare Transformation Roadmap": { status: "Completed", progress: 100 },
   "Prepare Executive Timeline": { status: "Completed", progress: 100 },
   "Validate Timeline with leen": { status: "Completed", progress: 100 },
-  "1. Assess Current Delivery Performance (Establish Current Baseline)": { deliverable: "Current Delivery Performance Baseline Report" },
-  "Identify Current BA Projects": { status: "Completed", progress: 9 },
+  "1. Assess Current Delivery Performance (Establish Current Baseline)": { status: "Completed", progress: 100, deliverable: "Current Delivery Performance Baseline Report" },
+  "Identify Current BA Projects": { status: "Completed", progress: 100 },
   "Collect Historical Delivery Data": { status: "Completed", progress: 100 },
   "Measure Current On-Time Delivery Rate": { status: "Completed", progress: 100 },
   "Measure Current First-Review Acceptance Rate": { status: "Completed", progress: 100 },
   "Calculate Current Delivery Excellence Index": { status: "Completed", progress: 100 },
-  "Validate Baseline Results": { status: "Completed", progress: 100 },
-  "Approve Current Baseline": { status: "Completed", progress: 68 },
-  "2. Define Delivery Measurement Framework": { deliverable: "Delivery Measurement Framework" },
-  "Define Deliverable Categories": { status: "Completed", progress: 100 },
-  "Define Measurement Rules": { status: "Completed", progress: 100 },
-  "Define On-Time Delivery Rules": { status: "Completed", progress: 100 },
-  "Define First Review Acceptance Rules": { status: "Completed", progress: 100 },
-  "3. Configure Jira Measurement Setup": { deliverable: "Jira Measurement Configuration" },
+  "Validate Baseline Results": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=GtI6gg" },
+  "Approve Current Baseline": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=GtI6gg" },
+  "2. Define Delivery Measurement Framework": { status: "Completed", progress: 100, deliverable: "Delivery Measurement Framework" },
+  "Define Deliverable Categories": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAD5bxf1SUESr3cbxT3u4VYAbng0DNmU3UOS7VPxfbJeEQ?e=c7dyad" },
+  "Define Measurement Rules": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAD5bxf1SUESr3cbxT3u4VYAbng0DNmU3UOS7VPxfbJeEQ?e=c7dyad" },
+  "Define On-Time Delivery Rules": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAD5bxf1SUESr3cbxT3u4VYAbng0DNmU3UOS7VPxfbJeEQ?e=c7dyad" },
+  "Define First Review Acceptance Rules": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAD5bxf1SUESr3cbxT3u4VYAbng0DNmU3UOS7VPxfbJeEQ?e=c7dyad" },
+  "3. Configure Jira Measurement Setup": { status: "Completed", progress: 100, deliverable: "Jira Measurement Configuration" },
   "Configure Jira Measurement Fields": { status: "Completed", progress: 100 },
   "Configure Jira for Pilot": { status: "Completed", progress: 100 },
-  "4. Create BA Quality Checklist": { deliverable: "BA Quality Checklist" },
-  "Create BA Pre-Submission Checklist": { status: "Completed", progress: 100 },
+  "4. Create BA Quality Checklist": { status: "Completed", progress: 100, deliverable: "BA Quality Checklist" },
+  "Create BA Pre-Submission Checklist": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQA78UmE0lXeT5Wwe3FZON4xAWo7YLCsmOwI-3rJt6AOpfQ?e=XOQfrV" },
+  "5. Select & Prepare Pilot Project": { status: "Completed", progress: 100 },
   "Select One Pilot Project": { status: "Completed", progress: 100 },
   "Train Pilot Team": { status: "Completed", progress: 100 },
-  "6. Run Pilot & Collect Data": { deliverable: "Delivery Excellence Pilot" },
+  "6. Run Pilot & Collect Data": { status: "Completed", progress: 100, deliverable: "Delivery Excellence Pilot" },
   "Run Pilot": { status: "Completed", progress: 100 },
-  "Collect KPI Data": { status: "Completed", progress: 100 },
-  "7. Measure & Analyze Results": { deliverable: "Initial Baseline" },
+  "Collect KPI Data": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=9fHdya" },
+  "7. Measure & Analyze Results": { status: "Completed", progress: 100, deliverable: "Initial Baseline" },
   "Measure": { status: "Completed", progress: 100 },
   "Analyze Results": { status: "Completed", progress: 100 },
-  "8. Define Improvements & Next Steps": { deliverable: "Improvement Backlog" },
+  "8. Define Improvements & Next Steps": { status: "Completed", progress: 100, deliverable: "Improvement Backlog" },
   "Identify Improvements": { status: "Completed", progress: 100 },
-  "Milestone: Current Baseline Approved": { deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=n46rTE" },
-  "Milestone: Pilot Live and measured": { deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=ITU4ib" },
+  "Milestone: Current Baseline Approved": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=GtI6gg" },
+  "Milestone: Pilot Live and measured": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=9fHdya" },
   "1. Enhance Delivery Framework": { deliverable: "Enhanced Estimation & Dependency Framework" },
   "2. Strengthen Quality Controls": { deliverable: "Structured Feedback & Sign-Off Record" },
   "4. Expand Pilot to Multiple Projects": { deliverable: "Expanded Pilot Results" },
@@ -3512,4 +3513,60 @@ function SettingsTab({ data, update, push, exportJSON, fileInputRef, importState
         <h3 style={{ marginTop: 0, color: "#0f2a52", fontSize: 15 }}>Autosave & Confirmation</h3>
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "center" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-            <input type="checkbox" checked={s.autosaveEnabl
+            <input type="checkbox" checked={s.autosaveEnabled} onChange={e=>setS("autosaveEnabled", e.target.checked)} /> Autosave enabled
+          </label>
+          <Field label="Autosave delay (ms)"><Input type="number" value={s.autosaveDelayMs} onChange={e=>setS("autosaveDelayMs", Number(e.target.value))} style={{ width: 120 }} /></Field>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+            <input type="checkbox" checked={s.confirmBeforeDeletion} onChange={e=>setS("confirmBeforeDeletion", e.target.checked)} /> Confirm before deletion
+          </label>
+        </div>
+      </section>
+
+      <section style={{ background: "#fff", border: "1px solid #e2e7ee", borderRadius: 12, padding: 18 }}>
+        <h3 style={{ marginTop: 0, color: "#0f2a52", fontSize: 15 }}>Thresholds</h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
+          <Field label="Above target (+pts)"><Input type="number" value={s.performanceThresholds.aboveTarget} onChange={e=>setS("performanceThresholds", { ...s.performanceThresholds, aboveTarget: Number(e.target.value) })} /></Field>
+          <Field label="Slightly below (−pts)"><Input type="number" value={s.performanceThresholds.slightlyBelow} onChange={e=>setS("performanceThresholds", { ...s.performanceThresholds, slightlyBelow: Number(e.target.value) })} /></Field>
+          <div />
+          <Field label="Risk: Low max score"><Input type="number" value={s.riskThresholds.low} onChange={e=>setS("riskThresholds", { ...s.riskThresholds, low: Number(e.target.value) })} /></Field>
+          <Field label="Risk: Medium max score"><Input type="number" value={s.riskThresholds.medium} onChange={e=>setS("riskThresholds", { ...s.riskThresholds, medium: Number(e.target.value) })} /></Field>
+          <Field label="Risk: High max score"><Input type="number" value={s.riskThresholds.high} onChange={e=>setS("riskThresholds", { ...s.riskThresholds, high: Number(e.target.value) })} /></Field>
+        </div>
+      </section>
+
+      <section style={{ background: "#fff", border: "1px solid #e2e7ee", borderRadius: 12, padding: 18 }}>
+        <h3 style={{ marginTop: 0, color: "#0f2a52", fontSize: 15 }}>Import, Export & Backup</h3>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <Button variant="secondary" icon={Download} onClick={exportJSON}>Export all data (JSON)</Button>
+          <Button variant="secondary" icon={Upload} onClick={()=>fileInputRef.current.click()}>Import data (JSON)</Button>
+          <input ref={fileInputRef} type="file" accept="application/json" style={{ display: "none" }} onChange={onFileSelected} />
+          <Button variant="secondary" icon={Download} onClick={()=>exportCSV(data.activities, "activities.csv", ["id","name","initiativeId","owner","status","priority","progress","plannedStart","plannedEnd"])}>Export activities (CSV)</Button>
+          <Button variant="secondary" icon={Download} onClick={()=>exportCSV(data.initiatives, "releases.csv", ["id","name","owner","status","priority","confidence","progress","deadline"])}>Export releases (CSV)</Button>
+          <Button variant="secondary" icon={Download} onClick={()=>exportCSV(data.kpiResults, "kpi-results.csv", ["metric","reportingPeriod","numerator","denominator","calculatedPct","target","performanceStatus"])}>Export KPI results (CSV)</Button>
+          <Button variant="secondary" icon={Download} onClick={()=>exportCSV(data.alignments, "alignment-actions.csv", ["counterpart","topic","meetingStatus","dueDate","completionStatus"])}>Export alignments (CSV)</Button>
+          <Button variant="secondary" icon={Printer} onClick={()=>window.print()}>Print executive report</Button>
+        </div>
+        <div style={{ marginTop: 14 }}>
+          <Button variant="danger" icon={RotateCcw} onClick={()=>{
+            if (window.confirm("Reset the application to initial sample data? This will overwrite all current data.")) resetData();
+          }}>Reset to initial data</Button>
+        </div>
+      </section>
+
+      {importState && (
+        <Modal open onClose={()=>setImportState(null)} title={`Import "${importState.fileName}"`} width={480}
+          footer={<>
+            <Button variant="secondary" onClick={()=>setImportState(null)}>Cancel</Button>
+            <Button variant="secondary" onClick={()=>doImport("merge")}>Merge</Button>
+            <Button variant="danger" onClick={()=>doImport("replace")}>Replace all data</Button>
+          </>}>
+          <p style={{ fontSize: 13.5, color: "#334155" }}>
+            This file contains {importState.parsed.initiatives?.length ?? 0} releases, {importState.parsed.activities?.length ?? 0} activities,
+            {" "}{importState.parsed.kpiResults?.length ?? 0} KPI results, {importState.parsed.risks?.length ?? 0} risk records, and {importState.parsed.alignments?.length ?? 0} alignment records.
+          </p>
+          <p style={{ fontSize: 13, color: "#a3271f" }}>Replacing will overwrite all current data. Merging will match records by ID.</p>
+        </Modal>
+      )}
+    </div>
+  );
+}
