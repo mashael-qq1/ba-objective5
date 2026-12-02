@@ -251,7 +251,7 @@ const INITIAL_INITIATIVES = [
 
 // Activities per initiative (planned dates are proposed sample dates within 2026)
 // Activity-level overrides from latest manual edits (Mashael)
-// Updated: 2026-11-30 (objective5-backup-2026-11-30__4_.json)
+// Updated: 2026-12-02 (objective5-backup-2026-12-02.json)
 const ACTIVITY_OVERRIDES = {
   "0. Project Preparation & Mobilization": { status: "Completed", progress: 100, deliverable: "Transformation Roadmap and Executive Timeline" },
   "Kick-off Meeting": { status: "Completed", progress: 100 },
@@ -293,7 +293,10 @@ const ACTIVITY_OVERRIDES = {
   "Milestone: Current Baseline Approved": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQAsilARiAkKTqXdLOVnGoTaAXU2XSaEd4ZkMvdnJWbZx3o?e=GtI6gg" },
   "Milestone: Pilot Live and measured": { status: "Completed", progress: 100, deliverable: "https://azimco-my.sharepoint.com/:x:/g/personal/mashael_alqabbani_azm_com/IQD4W2Z9ujLlTouB-W_sbQ-oAWjHtc2jRf6c6RzWW5ZZbJQ?e=9fHdya" },
   "1. Enhance Delivery Framework": { deliverable: "Enhanced Estimation & Dependency Framework" },
+  "Improve Estimation Framework": { status: "Completed", progress: 100 },
+  "Implement Dependency Management": { status: "In Progress", progress: 50 },
   "2. Strengthen Quality Controls": { deliverable: "Structured Feedback & Sign-Off Record" },
+  "Improve BA Checklist": { status: "In Progress", progress: 90 },
   "4. Expand Pilot to Multiple Projects": { deliverable: "Expanded Pilot Results" },
   "5. Measure & Compare Performance": { deliverable: "KPI Dashboard" },
   "1. Roll Out Across BA Department": { deliverable: "Department-wide Adoption" },
